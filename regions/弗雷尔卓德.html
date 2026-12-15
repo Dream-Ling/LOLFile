@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>弗雷尔卓德 | 英雄联盟地区阵营</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  .formula{margin-top:12px;padding:12px 16px;background:rgba(0,90,130,0.15);border:1px solid rgba(0,90,130,0.25);border-radius:8px;font-size:0.88em;color:#5dade2;font-family:Consolas,monospace;line-height:1.8}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .tile .t-sub{font-size:0.68em;color:#5dade2}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+  .no-data{color:var(--dim);font-style:italic;font-size:0.85em;opacity:0.7}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><a href="../lol_runeterra_map.html">🗺 符文之地地图</a><div class="nav-arrows"><a href="祖安.html">← 祖安</a><a href="恕瑞玛.html">恕瑞玛 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#74b9ff">❄</div>
+    <div>
+      <h1>弗雷尔卓德</h1>
+      <p class="sub">Freljord</p>
+      <div class="badges"><span class="badge">冰原</span><span class="badge">三部落</span><span class="badge">半神</span><span class="badge">兽灵</span><span class="badge">13 位英雄</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>地区简介</h2>
+    <div class="desc-line">大陆北部的冰封冻土，三部落（阿瓦罗萨、凛冬之爪、霜卫）纷争不断，半神与兽灵行者的故土。</div>
+  </div>
+  <div class="section">
+    <h2>地区英雄（13）</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/101_丽桑卓.html" title="冰霜女巫"><img src="../assets/champion/Lissandra.png" onerror="this.outerHTML='<div class=\'fallback\'>丽</div>'"><span class="t-name">丽桑卓</span><span class="t-meta">冰霜女巫</span></a><a class="tile" href="../champions/059_乌迪尔.html" title="兽灵行者"><img src="../assets/champion/Udyr.png" onerror="this.outerHTML='<div class=\'fallback\'>乌</div>'"><span class="t-name">乌迪尔</span><span class="t-meta">兽灵行者</span></a><a class="tile" href="../champions/004_努努.html" title="雪人双子"><img src="../assets/champion/Nunu.png" onerror="this.outerHTML='<div class=\'fallback\'>努</div>'"><span class="t-name">努努</span><span class="t-meta">雪人双子</span></a><a class="tile" href="../champions/127_奥恩.html" title="山隐之焰"><img src="../assets/champion/Ornn.png" onerror="this.outerHTML='<div class=\'fallback\'>奥</div>'"><span class="t-name">奥恩</span><span class="t-meta">山隐之焰</span></a><a class="tile" href="../champions/127_奥恩.html" title="山隐之焰"><img src="../assets/champion/Ornn.png" onerror="this.outerHTML='<div class=\'fallback\'>奥</div>'"><span class="t-name">奥恩</span><span class="t-meta">山隐之焰</span></a><a class="tile" href="../champions/048_奥拉夫.html" title="狂战士"><img src="../assets/champion/Olaf.png" onerror="this.outerHTML='<div class=\'fallback\'>奥</div>'"><span class="t-name">奥拉夫</span><span class="t-meta">狂战士</span></a><a class="tile" href="../champions/109_布隆.html" title="心之钢"><img src="../assets/champion/Braum.png" onerror="this.outerHTML='<div class=\'fallback\'>布</div>'"><span class="t-name">布隆</span><span class="t-meta">心之钢</span></a><a class="tile" href="../champions/071_沃尔贝尔.html" title="雷霆怒爪"><img src="../assets/champion/Volibear.png" onerror="this.outerHTML='<div class=\'fallback\'>沃</div>'"><span class="t-name">沃尔贝尔</span><span class="t-meta">雷霆怒爪</span></a><a class="tile" href="../champions/020_泰达米尔.html" title="蛮族之王"><img src="../assets/champion/Tryndamere.png" onerror="this.outerHTML='<div class=\'fallback\'>泰</div>'"><span class="t-name">泰达米尔</span><span class="t-meta">蛮族之王</span></a><a class="tile" href="../champions/088_瑟庄妮.html" title="凛冬之爪"><img src="../assets/champion/Sejuani.png" onerror="this.outerHTML='<div class=\'fallback\'>瑟</div>'"><span class="t-name">瑟庄妮</span><span class="t-meta">凛冬之爪</span></a><a class="tile" href="../champions/028_艾尼维亚.html" title="冰晶凤凰"><img src="../assets/champion/Anivia.png" onerror="this.outerHTML='<div class=\'fallback\'>艾</div>'"><span class="t-name">艾尼维亚</span><span class="t-meta">冰晶凤凰</span></a><a class="tile" href="../champions/029_艾希.html" title="寒冰射手"><img src="../assets/champion/Ashe.png" onerror="this.outerHTML='<div class=\'fallback\'>艾</div>'"><span class="t-name">艾希</span><span class="t-meta">寒冰射手</span></a><a class="tile" href="../champions/153_阿萝拉.html" title="双界灵兔"><img src="../assets/champion/Aurora.png" onerror="this.outerHTML='<div class=\'fallback\'>阿</div>'"><span class="t-name">阿萝拉</span><span class="t-meta">双界灵兔</span></a></div>
+  </div>
+</div>
+<footer>英雄联盟资料库 · 地区阵营图鉴 · 点击英雄头像查看英雄详情</footer>
+</body></html>

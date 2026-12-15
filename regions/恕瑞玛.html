@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恕瑞玛 | 英雄联盟地区阵营</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  .formula{margin-top:12px;padding:12px 16px;background:rgba(0,90,130,0.15);border:1px solid rgba(0,90,130,0.25);border-radius:8px;font-size:0.88em;color:#5dade2;font-family:Consolas,monospace;line-height:1.8}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .tile .t-sub{font-size:0.68em;color:#5dade2}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+  .no-data{color:var(--dim);font-style:italic;font-size:0.85em;opacity:0.7}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><a href="../lol_runeterra_map.html">🗺 符文之地地图</a><div class="nav-arrows"><a href="弗雷尔卓德.html">← 弗雷尔卓德</a><a href="暗影岛.html">暗影岛 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#f39c12">☀</div>
+    <div>
+      <h1>恕瑞玛</h1>
+      <p class="sub">Shurima</p>
+      <div class="badges"><span class="badge">沙漠</span><span class="badge">飞升者</span><span class="badge">太阳圆盘</span><span class="badge">暗裔源头</span><span class="badge">10 位英雄</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>地区简介</h2>
+    <div class="desc-line">大陆南部的浩瀚沙漠，曾经的飞升者帝国故土。太阳圆盘与暗裔的源头，皇帝阿兹尔复辟之地。</div>
+  </div>
+  <div class="section">
+    <h2>地区英雄（10）</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/002_内瑟斯.html" title="沙漠死神"><img src="../assets/champion/Nasus.png" onerror="this.outerHTML='<div class=\'fallback\'>内</div>'"><span class="t-name">内瑟斯</span><span class="t-meta">沙漠死神</span></a><a class="tile" href="../champions/119_塔莉垭.html" title="岩雀"><img src="../assets/champion/Taliyah.png" onerror="this.outerHTML='<div class=\'fallback\'>塔</div>'"><span class="t-name">塔莉垭</span><span class="t-meta">岩雀</span></a><a class="tile" href="../champions/014_希维尔.html" title="战争女神"><img src="../assets/champion/Sivir.png" onerror="this.outerHTML='<div class=\'fallback\'>希</div>'"><span class="t-name">希维尔</span><span class="t-meta">战争女神</span></a><a class="tile" href="../champions/015_拉莫斯.html" title="披甲龙龟"><img src="../assets/champion/Rammus.png" onerror="this.outerHTML='<div class=\'fallback\'>拉</div>'"><span class="t-name">拉莫斯</span><span class="t-meta">披甲龙龟</span></a><a class="tile" href="../champions/068_斯卡纳.html" title="水晶先锋"><img src="../assets/champion/Skarner.png" onerror="this.outerHTML='<div class=\'fallback\'>斯</div>'"><span class="t-name">斯卡纳</span><span class="t-meta">水晶先锋</span></a><a class="tile" href="../champions/073_泽拉斯.html" title="远古巫灵"><img src="../assets/champion/Xerath.png" onerror="this.outerHTML='<div class=\'fallback\'>泽</div>'"><span class="t-name">泽拉斯</span><span class="t-meta">远古巫灵</span></a><a class="tile" href="../champions/106_阿兹尔.html" title="沙漠皇帝"><img src="../assets/champion/Azir.png" onerror="this.outerHTML='<div class=\'fallback\'>阿</div>'"><span class="t-name">阿兹尔</span><span class="t-meta">沙漠皇帝</span></a><a class="tile" href="../champions/037_阿木木.html" title="殇之木乃伊"><img src="../assets/champion/Amumu.png" onerror="this.outerHTML='<div class=\'fallback\'>阿</div>'"><span class="t-name">阿木木</span><span class="t-meta">殇之木乃伊</span></a><a class="tile" href="../champions/038_雷克顿.html" title="荒漠屠夫"><img src="../assets/champion/Renekton.png" onerror="this.outerHTML='<div class=\'fallback\'>雷</div>'"><span class="t-name">雷克顿</span><span class="t-meta">荒漠屠夫</span></a><a class="tile" href="../champions/096_雷恩加尔.html" title="傲之追猎者"><img src="../assets/champion/Rengar.png" onerror="this.outerHTML='<div class=\'fallback\'>雷</div>'"><span class="t-name">雷恩加尔</span><span class="t-meta">傲之追猎者</span></a></div>
+  </div>
+</div>
+<footer>英雄联盟资料库 · 地区阵营图鉴 · 点击英雄头像查看英雄详情</footer>
+</body></html>

@@ -1,0 +1,2963 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>英雄联盟全英雄关系梳理（截止2026年·洛克）</title>
+<style>
+  :root{
+    --gold:#c8aa6e;
+    --gold-light:#f0e6d2;
+    --bg:#0a1428;
+    --bg-card:#091428;
+    --bg-card-hover:#1e2328;
+    --text:#fef7e0;
+    --text-dim:#a09b8c;
+    --accent:#005a82;
+    --accent-bright:#0ac8b9;
+    --danger:#c0392b;
+    --love:#e84393;
+    --rival:#e67e22;
+    --family:#3498db;
+    --master:#9b59b6;
+    --ally:#27ae60;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);
+    color:var(--text);
+    line-height:1.6;
+    background-attachment:fixed;
+  }
+  .hero{
+    text-align:center;
+    padding:60px 20px 40px;
+    background:radial-gradient(ellipse at center,rgba(0,90,130,0.4) 0%,transparent 70%);
+    border-bottom:2px solid var(--gold);
+  }
+  .hero h1{
+    font-size:2.8em;
+    background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    letter-spacing:3px;
+    text-shadow:0 0 30px rgba(200,170,110,0.3);
+    margin-bottom:10px;
+  }
+  .hero p{
+    color:var(--text-dim);
+    font-size:1.1em;
+    max-width:800px;
+    margin:0 auto;
+  }
+  .stats-bar{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:25px;
+    flex-wrap:wrap;
+  }
+  .stat-item{
+    text-align:center;
+  }
+  .stat-num{
+    font-size:2em;
+    color:var(--accent-bright);
+    font-weight:bold;
+  }
+  .stat-label{
+    font-size:0.85em;
+    color:var(--text-dim);
+  }
+  nav{
+    position:sticky;
+    top:0;
+    background:rgba(10,20,40,0.95);
+    backdrop-filter:blur(10px);
+    padding:15px 20px;
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    z-index:100;
+    border-bottom:1px solid rgba(200,170,110,0.3);
+    box-shadow:0 4px 20px rgba(0,0,0,0.5);
+  }
+  nav a{
+    color:var(--text-dim);
+    text-decoration:none;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:0.9em;
+    transition:all 0.3s;
+    border:1px solid transparent;
+  }
+  nav a:hover{
+    color:var(--gold-light);
+    background:rgba(200,170,110,0.15);
+    border-color:var(--gold);
+  }
+  .container{
+    max-width:1400px;
+    margin:0 auto;
+    padding:40px 20px;
+  }
+  .region{
+    margin-bottom:60px;
+    scroll-margin-top:80px;
+  }
+  .region-header{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:30px;
+    padding-bottom:15px;
+    border-bottom:1px solid rgba(200,170,110,0.2);
+  }
+  .region-emblem{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.5em;
+    font-weight:bold;
+    flex-shrink:0;
+  }
+  .region-title h2{
+    font-size:1.8em;
+    color:var(--gold);
+    letter-spacing:1px;
+  }
+  .region-title p{
+    color:var(--text-dim);
+    font-size:0.9em;
+  }
+  .champions-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+    gap:20px;
+  }
+  .champ-card{
+    background:var(--bg-card);
+    border:1px solid rgba(200,170,110,0.15);
+    border-radius:8px;
+    padding:18px;
+    transition:all 0.3s ease;
+    position:relative;
+    overflow:hidden;
+  }
+  .champ-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:3px;
+    background:linear-gradient(90deg,transparent,var(--accent-bright),transparent);
+    opacity:0;
+    transition:opacity 0.3s;
+  }
+  .champ-card:hover{
+    background:var(--bg-card-hover);
+    border-color:var(--gold);
+    transform:translateY(-3px);
+    box-shadow:0 8px 25px rgba(0,0,0,0.4),0 0 15px rgba(200,170,110,0.1);
+  }
+  .champ-card:hover::before{opacity:1}
+
+  .champ-avatar{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    border:2px solid rgba(200,170,110,0.3);
+    object-fit:cover;
+    flex-shrink:0;
+    background:#1e2328;
+    transition:all 0.3s;
+  }
+  .champ-card:hover .champ-avatar{
+    border-color:var(--gold);
+    box-shadow:0 0 12px rgba(200,170,110,0.3);
+  }
+  .champ-avatar-fallback{
+    width:56px;
+    height:56px;
+    border-radius:50%;
+    border:2px solid rgba(200,170,110,0.3);
+    background:linear-gradient(135deg,#1e2328,#091428);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.3em;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+  .champ-card-header{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:8px;
+  }
+  .champ-card-info{
+    flex:1;
+  }
+  .champ-name{
+    font-size:1.25em;
+    color:var(--gold-light);
+    margin-bottom:2px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .champ-title{
+    font-size:0.8em;
+    color:var(--text-dim);
+    font-style:italic;
+    margin-bottom:12px;
+  }
+  .champ-role{
+    display:inline-block;
+    font-size:0.7em;
+    padding:2px 8px;
+    border-radius:10px;
+    background:rgba(0,90,130,0.3);
+    color:var(--accent-bright);
+    margin-right:5px;
+    margin-bottom:8px;
+  }
+  .rel-list{
+    list-style:none;
+    margin-top:8px;
+  }
+  .rel-item{
+    padding:6px 0;
+    font-size:0.85em;
+    border-bottom:1px dashed rgba(255,255,255,0.05);
+    display:flex;
+    gap:8px;
+    align-items:flex-start;
+  }
+  .rel-item:last-child{border-bottom:none}
+  .rel-type{
+    flex-shrink:0;
+    font-size:0.65em;
+    padding:2px 6px;
+    border-radius:8px;
+    font-weight:bold;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    min-width:42px;
+    text-align:center;
+    margin-top:2px;
+  }
+  .rel-love{background:rgba(232,67,147,0.2);color:#ff6b9d}
+  .rel-rival{background:rgba(230,126,34,0.2);color:#f39c12}
+  .rel-family{background:rgba(52,152,219,0.2);color:#5dade2}
+  .rel-master{background:rgba(155,89,182,0.2);color:#bb8fce}
+  .rel-ally{background:rgba(39,174,96,0.2);color:#58d68d}
+  .rel-enemy{background:rgba(192,57,43,0.2);color:#ec7063}
+  .rel-other{background:rgba(160,155,140,0.2);color:#d3cbb9}
+  .rel-desc{color:var(--text-dim);flex:1}
+  .rel-desc strong{color:var(--gold-light)}
+  .champ-name a{color:inherit;text-decoration:none;transition:color .2s}
+  .champ-name a:hover{color:var(--accent-bright)}
+  a.champ-avatar-link{display:inline-flex;flex-shrink:0;border-radius:50%}
+  a.champ-avatar-link:hover .champ-avatar{border-color:var(--gold);box-shadow:0 0 12px rgba(200,170,110,0.45)}
+  a.rel-link{text-decoration:none}
+  a.rel-link strong{transition:color .2s}
+  a.rel-link:hover strong{color:var(--accent-bright);text-decoration:underline}
+  .region-title h2 a{color:inherit;text-decoration:none;transition:color .2s}
+  .region-title h2 a:hover{color:var(--gold-light)}
+
+  footer{
+    text-align:center;
+    padding:40px 20px;
+    border-top:1px solid rgba(200,170,110,0.2);
+    color:var(--text-dim);
+    font-size:0.85em;
+  }
+  .legend{
+    background:rgba(0,0,0,0.3);
+    border:1px solid rgba(200,170,110,0.2);
+    border-radius:8px;
+    padding:20px;
+    margin-bottom:40px;
+  }
+  .legend h3{
+    color:var(--gold);
+    margin-bottom:12px;
+    font-size:1.1em;
+  }
+  .legend-items{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.85em;
+    color:var(--text-dim);
+  }
+  @media(max-width:768px){
+    .hero h1{font-size:1.8em}
+    .champions-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>英雄联盟 全英雄关系梳理</h1>
+  <p>截至2026年6月第173位英雄「灰烬驱魔人 洛克」上线，涵盖13大地区阵营、173位英雄的核心背景关系</p>
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">173</div><div class="stat-label">英雄总数</div></div>
+    <div class="stat-item"><div class="stat-num">13</div><div class="stat-label">地区阵营</div></div>
+    <div class="stat-item"><div class="stat-num">2026</div><div class="stat-label">最新英雄·洛克</div></div>
+  </div>
+</header>
+
+<nav>
+  <a href="#demacia">德玛西亚</a>
+  <a href="#noxus">诺克萨斯</a>
+  <a href="#ionia">艾欧尼亚</a>
+  <a href="#piltover">皮尔特沃夫</a>
+  <a href="#zaun">祖安</a>
+  <a href="#freljord">弗雷尔卓德</a>
+  <a href="#shurima">恕瑞玛</a>
+  <a href="#shadow">暗影岛</a>
+  <a href="#targon">巨神峰</a>
+  <a href="#bilgewater">比尔吉沃特</a>
+  <a href="#void">虚空</a>
+  <a href="#ixtal">以绪塔尔</a>
+  <a href="#bandle">班德尔城</a>
+  <a href="#darkin">暗裔</a>
+  <a href="#runeterra">符文之地·流浪者</a>
+</nav>
+
+<div class="container">
+
+<div class="legend">
+  <h3>关系类型图例</h3>
+  <div class="legend-items">
+    <div class="legend-item"><span class="rel-type rel-love">恋人</span>爱慕/伴侣关系</div>
+    <div class="legend-item"><span class="rel-type rel-family">亲族</span>血缘/家族关系</div>
+    <div class="legend-item"><span class="rel-type rel-ally">盟友</span>合作/同伴关系</div>
+    <div class="legend-item"><span class="rel-type rel-rival">宿敌</span>对立/竞争关系</div>
+    <div class="legend-item"><span class="rel-type rel-enemy">仇敌</span>深仇/死敌关系</div>
+    <div class="legend-item"><span class="rel-type rel-master">师徒</span>传承/指导关系</div>
+    <div class="legend-item"><span class="rel-type rel-other">其他</span>复杂/特殊关系</div>
+  </div>
+</div>
+
+<!-- 德玛西亚 -->
+<section class="region" id="demacia">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#3b7dd8,#1a5276)">🏛</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/德玛西亚.html">德玛西亚</a></h2>
+      <p>禁魔之国·秩序与正义的堡垒，却暗藏禁魔石与搜魔人的阴暗秘密</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/023_盖伦.html"><img class="champ-avatar" src="assets/champion/Garen.png" alt="盖伦" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/023_盖伦.html">盖伦</a></div>
+        <div class="champ-title">德玛西亚之力</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">妹妹：<a class="rel-link" href="champions/052_拉克丝.html"><strong>拉克丝</strong></a>。冕卫家族继承人，德玛西亚军队指挥官</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">挚友/战友：<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>、<a class="rel-link" href="champions/064_嘉文四世.html"><strong>嘉文四世</strong></a>，组成德玛西亚核心力量</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/006_卡特琳娜.html"><strong>卡特琳娜</strong></a>（诺克萨斯）经典对线</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">曾将禁魔石神器转交<a class="rel-link" href="champions/158_洛克.html"><strong>洛克</strong></a>，牵扯出德玛西亚秘辛</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/052_拉克丝.html"><img class="champ-avatar" src="assets/champion/Lux.png" alt="拉克丝" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/052_拉克丝.html">拉克丝</a></div>
+        <div class="champ-title">光辉女郎</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">哥哥：<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a>。隐藏自己会魔法的事实</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">暗中对抗：<a class="rel-link" href="champions/131_塞拉斯.html"><strong>塞拉斯</strong></a>曾利用她的魔力越狱</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/064_嘉文四世.html"><strong>嘉文四世</strong></a>关系密切，曾假扮其未婚妻</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">与<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>有过幻象交锋（塞拉斯漫画）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/064_嘉文四世.html"><img class="champ-avatar" src="assets/champion/JarvanIV.png" alt="嘉文四世" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/064_嘉文四世.html">嘉文四世</a></div>
+        <div class="champ-title">德玛西亚皇子</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">父亲：嘉文三世国王（已被乐芙兰暗杀/替换）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">侍卫：<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>。好友：<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">怀疑：<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>是杀父仇人，并怀疑部分诺克萨斯高层</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">与<a class="rel-link" href="champions/067_希瓦娜.html"><strong>希瓦娜</strong></a>有特殊情谊（前世设定）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/056_赵信.html"><img class="champ-avatar" src="assets/champion/XinZhao.png" alt="赵信" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/056_赵信.html">赵信</a></div>
+        <div class="champ-title">德玛西亚总管</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从艾欧尼亚<a class="rel-link" href="champions/043_凯南.html"><strong>凯南</strong></a>，习得枪法</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">效忠：<a class="rel-link" href="champions/064_嘉文四世.html"><strong>嘉文四世</strong></a>。战友：<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc"><a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>、<a class="rel-link" href="champions/043_凯南.html"><strong>凯南</strong></a>的战友。为阻止暗裔<a class="rel-link" href="champions/157_扎亨.html"><strong>扎亨</strong></a>落入乐芙兰之手，自愿成为扎亨宿主，最终牺牲</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/078_薇恩.html"><img class="champ-avatar" src="assets/champion/Vayne.png" alt="薇恩" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/078_薇恩.html">薇恩</a></div>
+        <div class="champ-title">暗夜猎手</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">青梅竹马：<a class="rel-link" href="champions/158_洛克.html"><strong>洛克</strong></a>（2026新英雄）。两人童年一同训练猎魔</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">仇敌：<a class="rel-link" href="champions/001_伊芙琳.html"><strong>伊芙琳</strong></a>杀死了她的父母</span></li>
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">曾师从冰原萨满<strong>弗蕾</strong>（后被薇恩所杀，因发现其使用黑魔法）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">被恶魔附身失控，洛克前来拯救（万魔殿赛季主线）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/158_洛克.html"><img class="champ-avatar" src="assets/champion/Locke.png" alt="洛克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/158_洛克.html">洛克 </a><span style="color:#0ac8b9;font-size:0.7em">★2026新英雄</span></div>
+        <div class="champ-title">灰烬驱魔人</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">青梅竹马：<a class="rel-link" href="champions/078_薇恩.html"><strong>薇恩</strong></a>。从禁魔石棺木与圣钉中寻求净化薇恩之道</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">死敌：<a class="rel-link" href="champions/001_伊芙琳.html"><strong>伊芙琳</strong></a>，当年毁掉两个家庭的元凶</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a>有交集，接收其转交的古代禁魔石神器</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">母亲因禁忌魔法沦为恶魔，洛克亲手将其净化</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/131_塞拉斯.html"><img class="champ-avatar" src="assets/champion/Sylas.png" alt="塞拉斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/131_塞拉斯.html">塞拉斯</a></div>
+        <div class="champ-title">解脱者</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">对立：<a class="rel-link" href="champions/052_拉克丝.html"><strong>拉克丝</strong></a>（曾利用其魔力越狱）、整个德玛西亚搜魔人体系</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">领导法师反抗军，部分<a class="rel-link" href="regions/诺克萨斯.html"><strong>诺克萨斯</strong></a>法师暗中支持</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/067_希瓦娜.html"><img class="champ-avatar" src="assets/champion/Shyvana.png" alt="希瓦娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/067_希瓦娜.html">希瓦娜</a></div>
+        <div class="champ-title">龙血武姬</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">效忠：<a class="rel-link" href="champions/064_嘉文四世.html"><strong>嘉文四世</strong></a>，半龙血脉守护德玛西亚</span></li>
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">父亲为龙族（2026重做后背景深化）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/044_加里奥.html"><img class="champ-avatar" src="assets/champion/Galio.png" alt="加里奥" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/044_加里奥.html">加里奥</a></div>
+        <div class="champ-title">正义巨像</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">守护德玛西亚，与<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a>等并肩作战</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">由禁魔石建造，渴望能与<a class="rel-link" href="champions/052_拉克丝.html"><strong>拉克丝</strong></a>般发光的魔法互动</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/099_奎因.html"><img class="champ-avatar" src="assets/champion/Quinn.png" alt="奎因" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/099_奎因.html">奎因</a></div>
+        <div class="champ-title">德玛西亚之翼</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">游骑兵，效忠德玛西亚王权。搭档：华洛（巨鹰）</span></li>
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">哥哥 Caleb 在任务中阵亡</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/091_菲奥娜.html"><img class="champ-avatar" src="assets/champion/Fiora.png" alt="菲奥娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/091_菲奥娜.html">菲奥娜</a></div>
+        <div class="champ-title">无双剑姬</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">父亲被指控叛国，家族蒙羞</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">德玛西亚贵族，追求剑术极致，与官方关系冷淡</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/054_波比.html"><img class="champ-avatar" src="assets/champion/Poppy.png" alt="波比" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/054_波比.html">波比</a></div>
+        <div class="champ-title">圣锤之毅</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">约德尔人。寻找传说中的英雄持有其圣锤</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">守护德玛西亚边境，与<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a>有交集</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/049_娑娜.html"><img class="champ-avatar" src="assets/champion/Sona.png" alt="娑娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/049_娑娜.html">娑娜</a></div>
+        <div class="champ-title">琴瑟仙女</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">艾欧尼亚血统的德玛西亚人，与<a class="rel-link" href="champions/052_拉克丝.html"><strong>拉克丝</strong></a>是朋友</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">魔力与斯特沃的埃特瓦魔琴（实为虚空军团装备）相关</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/003_凯尔.html"><img class="champ-avatar" src="assets/champion/Kayle.png" alt="凯尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/003_凯尔.html">凯尔</a></div>
+        <div class="champ-title">正义天使</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">双胞胎妹妹：<a class="rel-link" href="champions/031_莫甘娜.html"><strong>莫甘娜</strong></a>。两人因理念决裂</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">半神之女，德玛西亚信仰的原型。母亲为星灵</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/031_莫甘娜.html"><img class="champ-avatar" src="assets/champion/Morgana.png" alt="莫甘娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/031_莫甘娜.html">莫甘娜</a></div>
+        <div class="champ-title">堕落天使</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">双胞胎姐姐：<a class="rel-link" href="champions/003_凯尔.html"><strong>凯尔</strong></a>。主张接纳人性与黑暗</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">居于禁魔石深处，与德玛西亚禁魔历史相关</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/103_卢锡安.html"><img class="champ-avatar" src="assets/champion/Lucian.png" alt="卢锡安" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/103_卢锡安.html">卢锡安</a></div>
+        <div class="champ-title">圣枪游侠</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">妻子：<a class="rel-link" href="champions/134_赛娜.html"><strong>赛娜</strong></a>（曾被锤石囚禁于灯笼）</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">死敌：<a class="rel-link" href="champions/098_锤石.html"><strong>锤石</strong></a>。光明哨兵成员</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/078_薇恩.html"><strong>薇恩</strong></a>、<a class="rel-link" href="champions/070_格雷福斯.html"><strong>格雷福斯</strong></a>同为猎魔/猎灵组织</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/134_赛娜.html"><img class="champ-avatar" src="assets/champion/Senna.png" alt="赛娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/134_赛娜.html">赛娜</a></div>
+        <div class="champ-title">涤魂圣枪</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">丈夫：<a class="rel-link" href="champions/103_卢锡安.html"><strong>卢锡安</strong></a>。曾被锤石灯笼囚禁</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">仇敌：<a class="rel-link" href="champions/098_锤石.html"><strong>锤石</strong></a>、暗影岛势力</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">体内蕴含黑雾/破败诅咒之力</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 诺克萨斯 -->
+<section class="region" id="noxus">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#8b0000,#4a0000)">⚔</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/诺克萨斯.html">诺克萨斯</a></h2>
+      <p>力量至上·战争帝国，以扩张征服为核心，暗藏黑玫瑰阴谋</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/085_德莱厄斯.html"><img class="champ-avatar" src="assets/champion/Darius.png" alt="德莱厄斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/085_德莱厄斯.html">德莱厄斯</a></div>
+        <div class="champ-title">诺克萨斯之手</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">弟弟：<a class="rel-link" href="champions/086_德莱文.html"><strong>德莱文</strong></a>。诺克萨斯大军统领</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">效忠帝国，与<a class="rel-link" href="champions/053_斯维因.html"><strong>斯维因</strong></a>共治</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a>（德玛西亚对位）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/086_德莱文.html"><img class="champ-avatar" src="assets/champion/Draven.png" alt="德莱文" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/086_德莱文.html">德莱文</a></div>
+        <div class="champ-title">荣耀行刑官</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">哥哥：<a class="rel-link" href="champions/085_德莱厄斯.html"><strong>德莱厄斯</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">前角斗场明星，追求个人荣耀</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/006_卡特琳娜.html"><img class="champ-avatar" src="assets/champion/Katarina.png" alt="卡特琳娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/006_卡特琳娜.html">卡特琳娜</a></div>
+        <div class="champ-title">不祥之刃</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">父亲：杜·克卡奥将军。姐姐：卡西奥佩娅（后变异）</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌/亦敌亦爱：<a class="rel-link" href="champions/023_盖伦.html"><strong>盖伦</strong></a>（经典CP设定）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">效忠<a class="rel-link" href="champions/053_斯维因.html"><strong>斯维因</strong></a>新政权</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/053_斯维因.html"><img class="champ-avatar" src="assets/champion/Swain.png" alt="斯维因" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/053_斯维因.html">斯维因</a></div>
+        <div class="champ-title">诺克萨斯统帅</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">推翻前皇帝波罗斯，与<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>明争暗斗</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">重用：<a class="rel-link" href="champions/085_德莱厄斯.html"><strong>德莱厄斯</strong></a>、<a class="rel-link" href="champions/006_卡特琳娜.html"><strong>卡特琳娜</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">持有恶魔拉赫尔之力（新背景），与德玛西亚线相关</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/040_乐芙兰.html"><img class="champ-avatar" src="assets/champion/Leblanc.png" alt="乐芙兰" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/040_乐芙兰.html">乐芙兰</a></div>
+        <div class="champ-title">诡术妖姬</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">暗战：<a class="rel-link" href="champions/053_斯维因.html"><strong>斯维因</strong></a>。黑玫瑰组织首领，幕后操控诺克萨斯千年</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">阴谋害死<strong>嘉文三世</strong>，与<a class="rel-link" href="champions/064_嘉文四世.html"><strong>嘉文四世</strong></a>、<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>、<a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>为敌</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">觊觎暗裔<a class="rel-link" href="champions/157_扎亨.html"><strong>扎亨</strong></a>之武器，操控阿塔坎与恶魔军团</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/063_卡西奥佩娅.html"><img class="champ-avatar" src="assets/champion/Cassiopeia.png" alt="卡西奥佩娅" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/063_卡西奥佩娅.html">卡西奥佩娅</a></div>
+        <div class="champ-title">蛇女</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">妹妹：<a class="rel-link" href="champions/006_卡特琳娜.html"><strong>卡特琳娜</strong></a>。父亲杜·克卡奥</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">被恕瑞玛诅咒之刃变为蛇身，与<a class="rel-link" href="champions/014_希维尔.html"><strong>希维尔</strong></a>有血缘（表亲）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/072_泰隆.html"><img class="champ-avatar" src="assets/champion/Talon.png" alt="泰隆" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/072_泰隆.html">泰隆</a></div>
+        <div class="champ-title">刀锋之影</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从杜·克卡奥将军，效忠其家族</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/006_卡特琳娜.html"><strong>卡特琳娜</strong></a>是同门</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/050_弗拉基米尔.html"><img class="champ-avatar" src="assets/champion/Vladimir.png" alt="弗拉基米尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/050_弗拉基米尔.html">弗拉基米尔</a></div>
+        <div class="champ-title">猩红收割者</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">黑玫瑰成员，与<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>同源</span></li>
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从暗裔，习得血魔法</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/079_锐雯.html"><img class="champ-avatar" src="assets/champion/Riven.png" alt="锐雯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/079_锐雯.html">锐雯</a></div>
+        <div class="champ-title">放逐之刃</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">曾效忠诺克萨斯，因艾欧尼亚战争信仰崩塌而自我放逐</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">在艾欧尼亚寻求救赎，与<a class="rel-link" href="champions/105_亚索.html"><strong>亚索</strong></a>有故事交集（辛吉德毒气事件）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/009_塞恩.html"><img class="champ-avatar" src="assets/champion/Sion.png" alt="塞恩" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/009_塞恩.html">塞恩</a></div>
+        <div class="champ-title">死亡颂唱者</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">诺克萨斯昔日英雄，被<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>以黑魔法复活为亡灵战士</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/045_厄加特.html"><img class="champ-avatar" src="assets/champion/Urgot.png" alt="厄加特" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/045_厄加特.html">厄加特</a></div>
+        <div class="champ-title">暴怒骑士</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">曾被<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>同为角斗士奴隶，后叛逃至祖安</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/139_莎弥拉.html"><img class="champ-avatar" src="assets/champion/Samira.png" alt="莎弥拉" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/139_莎弥拉.html">莎弥拉</a></div>
+        <div class="champ-title">沙漠玫瑰</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">诺克萨斯雇佣兵，受<a class="rel-link" href="champions/053_斯维因.html"><strong>斯维因</strong></a>雇佣</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/154_安贝萨.html"><img class="champ-avatar" src="assets/champion/Ambessa.png" alt="安贝萨" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/154_安贝萨.html">安贝萨·梅达达 <span style="color:#0ac8b9;font-size:0.7em">★2024新英雄</span></a></div>
+        <div class="champ-title">铁血统领</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">女儿：梅尔（皮城议员）。诺克萨斯的梅达达家族</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">诺克萨斯军阀，与帝国高层关系复杂</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/082_伊莉丝.html"><img class="champ-avatar" src="assets/champion/Elise.png" alt="伊莉丝" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/082_伊莉丝.html">伊莉丝</a></div>
+        <div class="champ-title">寡妇制造者</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">黑玫瑰成员，效忠<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">献身于虚空蜘蛛神，半人半怪</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/120_克烈.html"><img class="champ-avatar" src="assets/champion/Kled.png" alt="克烈" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/120_克烈.html">克烈</a></div>
+        <div class="champ-title">狂暴之心</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">约德尔人，诺克萨斯老兵，坐骑斯卡（蜥蜴）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/022_瑞兹.html"><img class="champ-avatar" src="assets/champion/Ryze.png" alt="瑞兹" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/022_瑞兹.html">瑞兹</a></div>
+        <div class="champ-title">符文法师</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">守护世界符文，师从符文法师泰尔</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">游历符文之地，与<a class="rel-link" href="champions/016_提莫.html"><strong>提莫</strong></a>、<a class="rel-link" href="champions/058_马尔扎哈.html"><strong>马尔扎哈</strong></a>等多有交集</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 艾欧尼亚 -->
+<section class="region" id="ionia">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#e8a87c,#c38d9e)">✦</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/艾欧尼亚.html">艾欧尼亚</a></h2>
+      <p>初生之土·精神与物质的交汇之地，均衡教派、影流、武僧的家园</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/105_亚索.html"><img class="champ-avatar" src="assets/champion/Yasuo.png" alt="亚索" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/105_亚索.html">亚索</a></div>
+        <div class="champ-title">疾风剑豪</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">弟弟：<a class="rel-link" href="champions/138_永恩.html"><strong>永恩</strong></a>（曾被他亲手所杀后复活）</span></li>
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从素长老年迈，被诬陷弑师后流浪</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/079_锐雯.html"><strong>锐雯</strong></a>有纠葛（风与剑的对决）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>同一绽灵节时间线重逢永恩</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/138_永恩.html"><img class="champ-avatar" src="assets/champion/Yone.png" alt="永恩" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/138_永恩.html">永恩</a></div>
+        <div class="champ-title">不羁之悦</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">哥哥：<a class="rel-link" href="champions/105_亚索.html"><strong>亚索</strong></a>。死后被阿札卡纳（恶魔）附身复活</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">狩魔猎人，持双刀斩杀阿札卡纳</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/057_阿卡丽.html"><img class="champ-avatar" src="assets/champion/Akali.png" alt="阿卡丽" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/057_阿卡丽.html">阿卡丽</a></div>
+        <div class="champ-title">离群之刺</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从<a class="rel-link" href="champions/051_慎.html"><strong>慎</strong></a>与<a class="rel-link" href="champions/083_劫.html"><strong>劫</strong></a>，后叛出均衡教派</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/043_凯南.html"><strong>凯南</strong></a>、<a class="rel-link" href="champions/051_慎.html"><strong>慎</strong></a>同门（均衡教派）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/051_慎.html"><img class="champ-avatar" src="assets/champion/Shen.png" alt="慎" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/051_慎.html">慎</a></div>
+        <div class="champ-title">暮光之眼</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">父亲：慎大师（前任暮光之眼）</span></li>
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">弟子：<a class="rel-link" href="champions/057_阿卡丽.html"><strong>阿卡丽</strong></a>。同门：<a class="rel-link" href="champions/043_凯南.html"><strong>凯南</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">父亲被<a class="rel-link" href="champions/083_劫.html"><strong>劫</strong></a>所杀，理念对立</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">被<a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>（均衡教派前辈）斥为懦夫</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/043_凯南.html"><img class="champ-avatar" src="assets/champion/Kennen.png" alt="凯南" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/043_凯南.html">凯南</a></div>
+        <div class="champ-title">狂暴之心</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">均衡教派成员，与<a class="rel-link" href="champions/051_慎.html"><strong>慎</strong></a>、<a class="rel-link" href="champions/057_阿卡丽.html"><strong>阿卡丽</strong></a>同门</span></li>
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc"><a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>称其为师父（枪法指导）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>、<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>共同守护黄昏神庙，对抗<a class="rel-link" href="champions/157_扎亨.html"><strong>扎亨</strong></a>危机</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/083_劫.html"><img class="champ-avatar" src="assets/champion/Zed.png" alt="劫" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/083_劫.html">劫</a></div>
+        <div class="champ-title">影流之主</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从慎大师（后亲手"杀死"师父）</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/051_慎.html"><strong>慎</strong></a>。创建影流教派对抗均衡教派</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">弟子：<a class="rel-link" href="champions/057_阿卡丽.html"><strong>阿卡丽</strong></a>（曾指导）。<a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>赞赏其让教派技艺延续</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/055_艾瑞莉娅.html"><img class="champ-avatar" src="assets/champion/Irelia.png" alt="艾瑞莉娅" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/055_艾瑞莉娅.html">艾瑞莉娅</a></div>
+        <div class="champ-title">刀锋舞者</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">家园被<a class="rel-link" href="regions/诺克萨斯.html"><strong>诺克萨斯</strong></a>入侵，家族殉国，成为反抗军领袖</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">对立：<a class="rel-link" href="champions/053_斯维因.html"><strong>斯维因</strong></a>（曾斩其手臂）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/062_卡尔玛.html"><img class="champ-avatar" src="assets/champion/Karma.png" alt="卡尔玛" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/062_卡尔玛.html">卡尔玛</a></div>
+        <div class="champ-title">天启者</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">艾欧尼亚精神领袖，前世为远古导师</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">指引<a class="rel-link" href="champions/055_艾瑞莉娅.html"><strong>艾瑞莉娅</strong></a>等英雄</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/123_洛.html"><img class="champ-avatar" src="assets/champion/Xayah.png" alt="洛与霞" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/123_洛.html">洛</a>与<a href="champions/124_霞.html">霞</a></div>
+        <div class="champ-title">幻翎·逆羽</div>
+      </div>
+    </div>
+      <span class="champ-role">射手/辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc"><a class="rel-link" href="champions/123_洛.html"><strong>洛</strong></a>与<a class="rel-link" href="champions/124_霞.html"><strong>霞</strong></a>是瓦斯塔亚情侣，形影不离</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">为保护族群与艾欧尼亚并肩作战</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/080_阿狸.html"><img class="champ-avatar" src="assets/champion/Ahri.png" alt="阿狸" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/080_阿狸.html">阿狸</a></div>
+        <div class="champ-title">九尾妖狐</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">瓦斯塔亚狐族，吸收灵魂维持人形，寻求灵魂完整</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/025_索拉卡.html"><strong>索拉卡</strong></a>有交集（治愈与灵魂主题）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/090_维鲁斯.html"><img class="champ-avatar" src="assets/champion/Varus.png" alt="维鲁斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/090_维鲁斯.html">维鲁斯</a></div>
+        <div class="champ-title">惩戒之箭</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">暗裔（见暗裔条目）。艾欧尼亚血线，凡人宿主为瓦拉与艾欧菲亚</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/117_烬.html"><img class="champ-avatar" src="assets/champion/Jhin.png" alt="烬" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/117_烬.html">烬</a></div>
+        <div class="champ-title">戏命师</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">曾被<a class="rel-link" href="champions/051_慎.html"><strong>慎</strong></a>与<a class="rel-link" href="champions/083_劫.html"><strong>劫</strong></a>联手追捕入狱</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">后被诺克萨斯势力释放，成为杀手</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/069_李青.html"><img class="champ-avatar" src="assets/champion/LeeSin.png" alt="李青" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/069_李青.html">李青</a></div>
+        <div class="champ-title">盲僧</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">朔极寺武僧，曾因事故致盲，与<a class="rel-link" href="champions/017_易大师.html"><strong>易大师</strong></a>同属武僧传统</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/017_易大师.html"><img class="champ-avatar" src="assets/champion/MasterYi.png" alt="易大师" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/017_易大师.html">易大师</a></div>
+        <div class="champ-title">无极剑圣</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">弟子：<a class="rel-link" href="champions/066_孙悟空.html"><strong>悟空</strong></a>（传授无极剑术）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">家园被诺克萨斯屠戮，仅其幸存</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/066_孙悟空.html"><img class="champ-avatar" src="assets/champion/MonkeyKing.png" alt="悟空" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/066_孙悟空.html">悟空</a></div>
+        <div class="champ-title">齐天大圣</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师父：<a class="rel-link" href="champions/017_易大师.html"><strong>易大师</strong></a>。瓦斯塔亚石猴族</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/137_莉莉娅.html"><img class="champ-avatar" src="assets/champion/Lillia.png" alt="莉莉娅" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/137_莉莉娅.html">莉莉娅</a></div>
+        <div class="champ-title">含羞蓓蕾</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">母亲般的存在：帝露（神奇梦境之树）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">半羊半人，游走梦境与现实，与<strong>芭蕊</strong>主题相关</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/136_瑟提.html"><img class="champ-avatar" src="assets/champion/Sett.png" alt="瑟提" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/136_瑟提.html">瑟提</a></div>
+        <div class="champ-title">腕豪</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">母亲为诺克萨斯人，父亲为艾欧尼亚瓦斯塔亚（被遗弃）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">地下角斗场之王</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/095_辛德拉.html"><img class="champ-avatar" src="assets/champion/Syndra.png" alt="辛德拉" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/095_辛德拉.html">辛德拉</a></div>
+        <div class="champ-title">暗黑元首</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">魔力失控被囚禁，后觉醒复仇</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/062_卡尔玛.html"><strong>卡尔玛</strong></a>理念对立</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/156_芸阿娜.html"><img class="champ-avatar" src="assets/champion/Yunara.png" alt="芸阿娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/156_芸阿娜.html">芸阿娜 </a><span style="color:#0ac8b9;font-size:0.7em">★2025新英雄</span></div>
+        <div class="champ-title">不破之誓</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">数百年前均衡教派的"暗影之拳"（<a class="rel-link" href="champions/057_阿卡丽.html"><strong>阿卡丽</strong></a>头衔的前任）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">战友：<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>、<a class="rel-link" href="champions/043_凯南.html"><strong>凯南</strong></a>。曾封印暗裔巨镰于精神领域</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">与暗裔<a class="rel-link" href="champions/157_扎亨.html"><strong>扎亨</strong></a>有古老合作：曾融合其力量对抗其他暗裔</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">斥<a class="rel-link" href="champions/051_慎.html"><strong>慎</strong></a>为懦夫，赞赏<a class="rel-link" href="champions/083_劫.html"><strong>劫</strong></a>延续教派技艺，对抗<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>阴谋</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 皮尔特沃夫 -->
+<section class="region" id="piltover">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#00b4d8,#0077b6)">⚙</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/皮尔特沃夫.html">皮尔特沃夫</a></h2>
+      <p>进步之城·科技与海克斯的都市，双城之战的舞台</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/087_杰斯.html"><img class="champ-avatar" src="assets/champion/Jayce.png" alt="杰斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/087_杰斯.html">杰斯</a></div>
+        <div class="champ-title">未来守护者</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">昔日挚友变死敌：<a class="rel-link" href="champions/074_维克托.html"><strong>维克托</strong></a>（科学与魔法理念分歧）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/061_凯特琳.html"><strong>凯特琳</strong></a>合作维护皮城秩序，议员身份</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/061_凯特琳.html"><img class="champ-avatar" src="assets/champion/Caitlyn.png" alt="凯特琳" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/061_凯特琳.html">凯特琳</a></div>
+        <div class="champ-title">皮城女警</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">搭档/恋人：<a class="rel-link" href="champions/092_蔚.html"><strong>蔚</strong></a>（双城之战核心CP）</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">追捕：<a class="rel-link" href="champions/104_金克丝.html"><strong>金克丝</strong></a>（蔚的妹妹）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/092_蔚.html"><img class="champ-avatar" src="assets/champion/Vi.png" alt="蔚" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/092_蔚.html">蔚</a></div>
+        <div class="champ-title">皮城执法官</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">妹妹：<a class="rel-link" href="champions/104_金克丝.html"><strong>金克丝</strong></a>（爆爆，因事故精神崩溃反目）</span></li>
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">与<a class="rel-link" href="champions/061_凯特琳.html"><strong>凯特琳</strong></a>（双城之战）</span></li>
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">祖安孤儿院青梅：<a class="rel-link" href="champions/113_艾克.html"><strong>艾克</strong></a>（同帮派旧友）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/104_金克丝.html"><img class="champ-avatar" src="assets/champion/Jinx.png" alt="金克丝" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/104_金克丝.html">金克丝</a></div>
+        <div class="champ-title">暴走萝莉</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">姐姐：<a class="rel-link" href="champions/092_蔚.html"><strong>蔚</strong></a>。原名爆爆，因意外致亲人死后精神崩溃</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">被<a class="rel-link" href="champions/061_凯特琳.html"><strong>凯特琳</strong></a>追捕，制造混乱</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/113_艾克.html"><img class="champ-avatar" src="assets/champion/Ekko.png" alt="艾克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/113_艾克.html">艾克</a></div>
+        <div class="champ-title">时间刺客</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">祖安孤儿，与<a class="rel-link" href="champions/092_蔚.html"><strong>蔚</strong></a>、<a class="rel-link" href="champions/104_金克丝.html"><strong>金克丝</strong></a>同为旧时玩伴</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">发明泽雷驱动装置，穿梭时间线拯救同伴</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/074_维克托.html"><img class="champ-avatar" src="assets/champion/Viktor.png" alt="维克托" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/074_维克托.html">维克托</a></div>
+        <div class="champ-title">机械先驱</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">昔日挚友：<a class="rel-link" href="champions/087_杰斯.html"><strong>杰斯</strong></a>，因理念决裂（光荣进化vs海克斯科技）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">身体机械化，追求"光荣进化"</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/039_黑默丁格.html"><img class="champ-avatar" src="assets/champion/Heimerdinger.png" alt="黑默丁格" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/039_黑默丁格.html">黑默丁格</a></div>
+        <div class="champ-title">大发明家</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">约德尔人，皮城学院创始人，曾指导<a class="rel-link" href="champions/087_杰斯.html"><strong>杰斯</strong></a>、<a class="rel-link" href="champions/074_维克托.html"><strong>维克托</strong></a></span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/122_卡蜜尔.html"><img class="champ-avatar" src="assets/champion/Camille.png" alt="卡蜜尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/122_卡蜜尔.html">卡蜜尔</a></div>
+        <div class="champ-title">青钢影</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">菲罗斯家族情报官，身体半机械化，维护皮城贵族秩序</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/139_莎弥拉.html"><strong>萨米拉</strong></a>等雇佣兵有冲突</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/041_伊泽瑞尔.html"><img class="champ-avatar" src="assets/champion/Ezreal.png" alt="伊泽瑞尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/041_伊泽瑞尔.html">伊泽瑞尔</a></div>
+        <div class="champ-title">探险家</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">皮城少年探险家，偶遇盖伦远程魔法手套</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/038_雷克顿.html"><strong>雷克顿</strong></a>有过交集（恕瑞玛遗迹）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/065_奥莉安娜.html"><img class="champ-avatar" src="assets/champion/Orianna.png" alt="奥莉安娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/065_奥莉安娜.html">奥莉安娜</a></div>
+        <div class="champ-title">发条魔灵</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">原为皮城舞者，因病身体逐步被机械替换，球为主脑</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/140_萨勒芬妮.html"><img class="champ-avatar" src="assets/champion/Seraphine.png" alt="萨勒芬妮" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/140_萨勒芬妮.html">萨勒芬妮</a></div>
+        <div class="champ-title">星籁歌姬</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">皮城与祖安混血，能听见灵魂之歌</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/155_梅尔.html"><img class="champ-avatar" src="assets/champion/Mel.png" alt="梅尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/155_梅尔.html">梅尔·梅达达 <span style="color:#0ac8b9;font-size:0.7em">★2025新英雄</span></a></div>
+        <div class="champ-title">另一位</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">母亲：<a class="rel-link" href="champions/154_安贝萨.html"><strong>安贝萨</strong></a>（诺克萨斯军阀）。梅达达家族</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">皮城议会前议员，与<a class="rel-link" href="champions/087_杰斯.html"><strong>杰斯</strong></a>、<a class="rel-link" href="champions/039_黑默丁格.html"><strong>黑默丁格</strong></a>同朝（双城之战角色入游）</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 祖安 -->
+<section class="region" id="zaun">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#2ecc71,#27ae60)">☣</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/祖安.html">祖安</a></h2>
+      <p>炼金与污染的地下城·皮城的双生暗面，疯狂科学的温床</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/036_辛吉德.html"><img class="champ-avatar" src="assets/champion/Singed.png" alt="辛吉德" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/036_辛吉德.html">辛吉德</a></div>
+        <div class="champ-title">炼金狂人</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">师从沃里克（前皮城教授），将其变为实验品</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">女儿：奥莉安娜（背景关联，化为发条）</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">艾欧尼亚战争中释放毒气，害死<a class="rel-link" href="champions/079_锐雯.html"><strong>锐雯</strong></a>部队</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/019_沃里克.html"><img class="champ-avatar" src="assets/champion/Warwick.png" alt="沃里克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/019_沃里克.html">沃里克</a></div>
+        <div class="champ-title">祖安怒兽</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">原为皮城教授，被<a class="rel-link" href="champions/036_辛吉德.html"><strong>辛吉德</strong></a>实验改造为兽人</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">曾是<a class="rel-link" href="champions/104_金克丝.html"><strong>金克丝</strong></a>（爆爆）的养父般存在（双城之战）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/008_图奇.html"><img class="champ-avatar" src="assets/champion/Twitch.png" alt="图奇" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/008_图奇.html">图奇</a></div>
+        <div class="champ-title">瘟疫之源</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">祖安下水道变异鼠，自称"王者"</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/100_扎克.html"><img class="champ-avatar" src="assets/champion/Zac.png" alt="扎克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/100_扎克.html">扎克</a></div>
+        <div class="champ-title">生化魔人</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">炼金废料中诞生的绿色生化人，守护祖安底层</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/033_蒙多医生.html"><img class="champ-avatar" src="assets/champion/DrMundo.png" alt="蒙多医生" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/033_蒙多医生.html">蒙多医生</a></div>
+        <div class="champ-title">祖安狂人</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">辛吉德的"作品"之一，失忆的屠夫医生</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/045_厄加特.html"><img class="champ-avatar" src="assets/champion/Urgot.png" alt="厄加特" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/045_厄加特.html">厄加特</a></div>
+        <div class="champ-title">暴怒骑士</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">诺克萨斯叛将，逃至祖安成为地下角斗场王者</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/013_布里茨.html"><img class="champ-avatar" src="assets/champion/Blitzcrank.png" alt="布里茨" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/013_布里茨.html">布里茨</a></div>
+        <div class="champ-title">蒸汽机器人</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">祖安废铁中觉醒的机械生命体</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/145_烈娜塔.html"><img class="champ-avatar" src="assets/champion/Renata.png" alt="蕾娜塔·格拉斯克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/145_烈娜塔.html">蕾娜塔·格拉斯克</a></div>
+        <div class="champ-title">炼金男爵</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">祖安地下巨头，控制化学药剂贸易</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 弗雷尔卓德 -->
+<section class="region" id="freljord">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#74b9ff,#0984e3)">❄</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/弗雷尔卓德.html">弗雷尔卓德</a></h2>
+      <p>冰封冻土·三部落纷争与半神之争，霜卫、凛冬之爪、阿瓦罗萨的战场</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/029_艾希.html"><img class="champ-avatar" src="assets/champion/Ashe.png" alt="艾希" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/029_艾希.html">艾希</a></div>
+        <div class="champ-title">寒冰射手</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">丈夫：<a class="rel-link" href="champions/020_泰达米尔.html"><strong>泰达米尔</strong></a>（政治联姻后生真情）</span></li>
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">阿瓦罗萨部落领袖，先祖为阿瓦罗萨女王</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">对立：<a class="rel-link" href="champions/088_瑟庄妮.html"><strong>瑟庄妮</strong></a>（凛冬之爪）、<a class="rel-link" href="champions/101_丽桑卓.html"><strong>丽桑卓</strong></a>（霜卫）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/088_瑟庄妮.html"><img class="champ-avatar" src="assets/champion/Sejuani.png" alt="瑟庄妮" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/088_瑟庄妮.html">瑟庄妮</a></div>
+        <div class="champ-title">凛冬之爪</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/029_艾希.html"><strong>艾希</strong></a>。母系被霜卫抛弃</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">坐骑：钢鬃（野猪）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/101_丽桑卓.html"><img class="champ-avatar" src="assets/champion/Lissandra.png" alt="丽桑卓" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/101_丽桑卓.html">丽桑卓</a></div>
+        <div class="champ-title">冰霜女巫</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">霜卫部落领袖，暗中与虚空军团交易</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">伪装成阿瓦罗萨盟友，实则图谋冰封世界</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">先祖曾背叛半神<a class="rel-link" href="champions/127_奥恩.html"><strong>奥恩</strong></a>等</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/020_泰达米尔.html"><img class="champ-avatar" src="assets/champion/Tryndamere.png" alt="泰达米尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/020_泰达米尔.html">泰达米尔</a></div>
+        <div class="champ-title">蛮族之王</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">妻子：<a class="rel-link" href="champions/029_艾希.html"><strong>艾希</strong></a>。原为复仇流浪者</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/109_布隆.html"><img class="champ-avatar" src="assets/champion/Braum.png" alt="布隆" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/109_布隆.html">布隆</a></div>
+        <div class="champ-title">心之钢</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">弗雷尔卓德传奇英雄，助人无数</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/028_艾尼维亚.html"><img class="champ-avatar" src="assets/champion/Anivia.png" alt="艾尼维亚" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/028_艾尼维亚.html">艾尼维亚</a></div>
+        <div class="champ-title">冰晶凤凰</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">半神。与<a class="rel-link" href="champions/127_奥恩.html"><strong>奥恩</strong></a>、<a class="rel-link" href="champions/071_沃尔贝尔.html"><strong>沃尔贝尔</strong></a>同族</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">守护艾希血脉（转生轮回）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/127_奥恩.html"><img class="champ-avatar" src="assets/champion/Ornn.png" alt="奥恩" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/127_奥恩.html">奥恩</a></div>
+        <div class="champ-title">山隐之焰</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">半神，与<a class="rel-link" href="champions/028_艾尼维亚.html"><strong>艾尼维亚</strong></a>、<a class="rel-link" href="champions/071_沃尔贝尔.html"><strong>沃尔贝尔</strong></a>、<strong>哈艾丝翠尔</strong>同族</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">被<a class="rel-link" href="champions/101_丽桑卓.html"><strong>丽桑卓</strong></a>先祖背叛，筑炉隐居</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">告知<a class="rel-link" href="champions/153_阿萝拉.html"><strong>阿萝拉</strong></a>麋鹿兽灵哈艾丝翠尔的真名</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/071_沃尔贝尔.html"><img class="champ-avatar" src="assets/champion/Volibear.png" alt="沃尔贝尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/071_沃尔贝尔.html">沃尔贝尔</a></div>
+        <div class="champ-title">雷霆怒爪</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">半神。兄弟：<a class="rel-link" href="champions/127_奥恩.html"><strong>奥恩</strong></a>、<a class="rel-link" href="champions/028_艾尼维亚.html"><strong>艾尼维亚</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/127_奥恩.html"><strong>奥恩</strong></a>曾决裂（火与雷之争）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/004_努努.html"><img class="champ-avatar" src="assets/champion/Nunu.png" alt="努努与威朗普" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/004_努努.html">努努与威朗普</a></div>
+        <div class="champ-title">雪人双子</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">努努与冰霜巨兽威朗普，寻找母亲的下落</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/101_丽桑卓.html"><strong>丽桑卓</strong></a>有过交集（被利用）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/059_乌迪尔.html"><img class="champ-avatar" src="assets/champion/Udyr.png" alt="乌迪尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/059_乌迪尔.html">乌迪尔</a></div>
+        <div class="champ-title">兽灵行者</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">最强兽灵行者，曾与<a class="rel-link" href="champions/029_艾希.html"><strong>艾希</strong></a>、<a class="rel-link" href="champions/088_瑟庄妮.html"><strong>瑟庄妮</strong></a>阵营有交集</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">指导<a class="rel-link" href="champions/153_阿萝拉.html"><strong>阿萝拉</strong></a>寻找半神答案</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/153_阿萝拉.html"><img class="champ-avatar" src="assets/champion/Aurora.png" alt="阿萝拉" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/153_阿萝拉.html">阿萝拉 </a><span style="color:#0ac8b9;font-size:0.7em">★2024新英雄</span></div>
+        <div class="champ-title">双界灵兔</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">受<a class="rel-link" href="champions/059_乌迪尔.html"><strong>乌迪尔</strong></a>指引，寻找半神恢复麋鹿兽灵</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">拜访<a class="rel-link" href="champions/127_奥恩.html"><strong>奥恩</strong></a>，得知兽灵真名：哈艾丝翠尔（赫斯卓克）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">波尼族瓦斯塔亚，能同时看见物质与精神领域</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/070_格雷福斯.html"><img class="champ-avatar" src="assets/champion/Graves.png" alt="格雷福斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/070_格雷福斯.html">格雷福斯</a></div>
+        <div class="champ-title">法外狂徒</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">搭档/挚友：<a class="rel-link" href="champions/012_崔斯特.html"><strong>崔斯特</strong></a>（比尔吉沃特线，后转弗雷尔卓德冒险）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <img class="champ-avatar" src="assets/champion/Lissandra.png" alt="丽桑卓的姐妹" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';">
+      <div class="champ-card-info">
+        <div class="champ-name">丽桑卓的姐妹</div>
+        <div class="champ-title">（背景人物）</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">三姐妹传说：阿瓦罗萨、塞恩达、丽桑卓</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 恕瑞玛 -->
+<section class="region" id="shurima">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#f39c12,#d35400)">☀</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/恕瑞玛.html">恕瑞玛</a></h2>
+      <p>黄沙帝国·飞升者的故土，太阳圆盘与暗裔的源头</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/106_阿兹尔.html"><img class="champ-avatar" src="assets/champion/Azir.png" alt="阿兹尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/106_阿兹尔.html">阿兹尔</a></div>
+        <div class="champ-title">沙漠皇帝</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">恕瑞玛末代皇帝，飞升重生，重建帝国</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/073_泽拉斯.html"><strong>泽拉斯</strong></a>（背叛致帝国覆灭）</span></li>
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">兄弟般：<a class="rel-link" href="champions/002_内瑟斯.html"><strong>内瑟斯</strong></a>、<a class="rel-link" href="champions/038_雷克顿.html"><strong>雷克顿</strong></a>（飞升者）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/002_内瑟斯.html"><img class="champ-avatar" src="assets/champion/Nasus.png" alt="内瑟斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/002_内瑟斯.html">内瑟斯</a></div>
+        <div class="champ-title">沙漠死神</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">弟弟：<a class="rel-link" href="champions/038_雷克顿.html"><strong>雷克顿</strong></a>（曾被其亲手封印，后决裂）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">效忠<a class="rel-link" href="champions/106_阿兹尔.html"><strong>阿兹尔</strong></a>，飞升者</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/038_雷克顿.html"><img class="champ-avatar" src="assets/champion/Renekton.png" alt="雷克顿" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/038_雷克顿.html">雷克顿</a></div>
+        <div class="champ-title">荒漠屠夫</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">哥哥：<a class="rel-link" href="champions/002_内瑟斯.html"><strong>内瑟斯</strong></a>。被泽拉斯腐化后疯狂</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">追杀<a class="rel-link" href="champions/041_伊泽瑞尔.html"><strong>伊泽瑞尔</strong></a>（遗迹事件）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/073_泽拉斯.html"><img class="champ-avatar" src="assets/champion/Xerath.png" alt="泽拉斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/073_泽拉斯.html">泽拉斯</a></div>
+        <div class="champ-title">远古巫灵</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">背叛<a class="rel-link" href="champions/106_阿兹尔.html"><strong>阿兹尔</strong></a>，篡夺飞升之力，被封印千年</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/119_塔莉垭.html"><strong>塔莉垭</strong></a>对立（守护部族）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/014_希维尔.html"><img class="champ-avatar" src="assets/champion/Sivir.png" alt="希维尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/014_希维尔.html">希维尔</a></div>
+        <div class="champ-title">战争女神</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">阿兹尔的后裔（血脉觉醒），表亲：<a class="rel-link" href="champions/063_卡西奥佩娅.html"><strong>卡西奥佩娅</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">雇佣兵，后被卷入帝国复辟</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/119_塔莉垭.html"><img class="champ-avatar" src="assets/champion/Taliyah.png" alt="塔莉垭" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/119_塔莉垭.html">塔莉垭</a></div>
+        <div class="champ-title">岩雀</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">曾追随<a class="rel-link" href="champions/105_亚索.html"><strong>亚索</strong></a>学习，后回归守护部族</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">对抗<a class="rel-link" href="champions/073_泽拉斯.html"><strong>泽拉斯</strong></a>、诺克萨斯入侵</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/111_雷克塞.html"><img class="champ-avatar" src="assets/champion/RekSai.png" alt="雷克塞" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/111_雷克塞.html">雷克塞</a></div>
+        <div class="champ-title">虚空遁地兽</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">虚空生物，屠戮恕瑞玛游牧部族</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/037_阿木木.html"><img class="champ-avatar" src="assets/champion/Amumu.png" alt="阿木木" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/037_阿木木.html">阿木木</a></div>
+        <div class="champ-title">殇之木乃伊</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">恕瑞玛皇陵中孤独的约德尔木乃伊，诅咒致孤独</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/015_拉莫斯.html"><img class="champ-avatar" src="assets/champion/Rammus.png" alt="拉莫斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/015_拉莫斯.html">拉莫斯</a></div>
+        <div class="champ-title">披甲龙龟</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">神秘生物，恕瑞玛沙漠的传说</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/068_斯卡纳.html"><img class="champ-avatar" src="assets/champion/Skarner.png" alt="斯卡纳" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/068_斯卡纳.html">斯卡纳</a></div>
+        <div class="champ-title">水晶先锋</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">壳人族，守护恕瑞玛水晶（2026重做）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/063_卡西奥佩娅.html"><img class="champ-avatar" src="assets/champion/Cassiopeia.png" alt="卡西奥佩娅" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/063_卡西奥佩娅.html">卡西奥佩娅</a></div>
+        <div class="champ-title">蛇女</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">在恕瑞玛被诅咒之刃变为蛇身（见诺克萨斯）</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 暗影岛 -->
+<section class="region" id="shadow">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#2c3e50,#1a1a2e)">☠</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/暗影岛.html">暗影岛</a></h2>
+      <p>被诅咒的死亡之地·黑雾与破败的源头，曾经辉煌的福光岛</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/142_佛耶戈.html"><img class="champ-avatar" src="assets/champion/Viego.png" alt="佛耶戈" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/142_佛耶戈.html">佛耶戈</a></div>
+        <div class="champ-title">破败之王</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">妻子：<a class="rel-link" href="champions/143_伊索尔德.html"><strong>伊索尔德</strong></a>（死后因执念引发破败之咒）</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">发动破败大军侵袭符文之地，与<a class="rel-link" href="champions/103_卢锡安.html"><strong>卢锡安</strong></a>、<a class="rel-link" href="champions/134_赛娜.html"><strong>赛娜</strong></a>、<a class="rel-link" href="champions/144_格温.html"><strong>格温</strong></a>等对立</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">曾操控<a class="rel-link" href="champions/094_赫卡里姆.html"><strong>赫卡里姆</strong></a>、<a class="rel-link" href="champions/098_锤石.html"><strong>锤石</strong></a>等暗影岛亡灵</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/143_伊索尔德.html"><img class="champ-avatar" src="assets/champion/Gwen.png" alt="伊索尔德" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/143_伊索尔德.html">伊索尔德</a></div>
+        <div class="champ-title">迷失之女</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">丈夫：<a class="rel-link" href="champions/142_佛耶戈.html"><strong>佛耶戈</strong></a>。被破败圣物分裂为多个自我</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/098_锤石.html"><img class="champ-avatar" src="assets/champion/Thresh.png" alt="锤石" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/098_锤石.html">锤石</a></div>
+        <div class="champ-title">魂锁典狱长</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">囚禁<a class="rel-link" href="champions/134_赛娜.html"><strong>赛娜</strong></a>灵魂，死敌：<a class="rel-link" href="champions/103_卢锡安.html"><strong>卢锡安</strong></a></span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">暗影岛核心亡灵，与<a class="rel-link" href="champions/142_佛耶戈.html"><strong>佛耶戈</strong></a>合作</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/094_赫卡里姆.html"><img class="champ-avatar" src="assets/champion/Hecarim.png" alt="赫卡里姆" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/094_赫卡里姆.html">赫卡里姆</a></div>
+        <div class="champ-title">战争之影</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">曾是佛耶戈铁骑统领，破败后化为半人马亡灵</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">被<a class="rel-link" href="champions/062_卡尔玛.html"><strong>卡尔玛</strong></a>诅咒（艾欧尼亚远征时）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/107_卡莉丝塔.html"><img class="champ-avatar" src="assets/champion/Kalista.png" alt="卡莉丝塔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/107_卡莉丝塔.html">卡莉丝塔</a></div>
+        <div class="champ-title">复仇之矛</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">曾是佛耶戈的侄女/将军，被其背叛致死化为复仇之灵</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">猎杀背叛者，与<a class="rel-link" href="champions/094_赫卡里姆.html"><strong>赫卡里姆</strong></a>有深仇</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/030_莫德凯撒.html"><img class="champ-avatar" src="assets/champion/Mordekaiser.png" alt="莫德凯撒" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/030_莫德凯撒.html">莫德凯撒</a></div>
+        <div class="champ-title">铁铠冥魂</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">暗影岛前身的缔造者，诺克萨斯军阀时期亡灵暴君</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">被<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>、<a class="rel-link" href="champions/050_弗拉基米尔.html"><strong>弗拉基米尔</strong></a>等联手击败（黑玫瑰旧事）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/026_约里克.html"><img class="champ-avatar" src="assets/champion/Yorick.png" alt="约里克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/026_约里克.html">约里克</a></div>
+        <div class="champ-title">牧魂人</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">守墓人，孤独抵抗暗影岛亡灵，与黑雾对抗</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/144_格温.html"><img class="champ-avatar" src="assets/champion/Gwen.png" alt="格温" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/144_格温.html">格温</a></div>
+        <div class="champ-title">缝合怪</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">伊索尔德亲手缝制的布偶，承载其灵魂碎片</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">对抗<a class="rel-link" href="champions/142_佛耶戈.html"><strong>佛耶戈</strong></a>，保护伊索尔德的灵魂</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/007_卡萨丁.html"><img class="champ-avatar" src="assets/champion/Kassadin.png" alt="卡萨丁" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/007_卡萨丁.html">卡萨丁</a></div>
+        <div class="champ-title">虚空行者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">女儿：<a class="rel-link" href="champions/128_卡莎.html"><strong>卡莎</strong></a>（被虚空吞噬后变异）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/001_伊芙琳.html"><img class="champ-avatar" src="assets/champion/Evelynn.png" alt="伊芙琳" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/001_伊芙琳.html">伊芙琳</a></div>
+        <div class="champ-title">寡妇制造者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">痛苦恶魔，杀死<a class="rel-link" href="champions/078_薇恩.html"><strong>薇恩</strong></a>父母、腐蚀<a class="rel-link" href="champions/158_洛克.html"><strong>洛克</strong></a>母亲的元凶</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">非暗影岛原生，属恶魔领域生物</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/081_魔腾.html"><img class="champ-avatar" src="assets/champion/Nocturne.png" alt="魔腾" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/081_魔腾.html">魔腾</a></div>
+        <div class="champ-title">梦魇</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">梦境恶魔，与<a class="rel-link" href="champions/081_魔腾.html"><strong>魔腾</strong></a>（背景恶魔）相关</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/075_茂凯.html"><img class="champ-avatar" src="assets/champion/Maokai.png" alt="茂凯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/075_茂凯.html">茂凯</a></div>
+        <div class="champ-title">树灵</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">曾被暗影岛黑雾腐蚀，后复苏对抗破败</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/005_卡尔萨斯.html"><img class="champ-avatar" src="assets/champion/Karthus.png" alt="卡尔萨斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/005_卡尔萨斯.html">卡尔萨斯</a></div>
+        <div class="champ-title">死亡颂唱者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">暗影岛亡灵法师，沉迷死亡之歌</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 巨神峰 -->
+<section class="region" id="targon">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#9b59b6,#8e44ad)">✧</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/巨神峰.html">巨神峰</a></h2>
+      <p>星辰之巅·星灵与凡人的交汇之地，日月之选的对立</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/077_蕾欧娜.html"><img class="champ-avatar" src="assets/champion/Leona.png" alt="蕾欧娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/077_蕾欧娜.html">蕾欧娜</a></div>
+        <div class="champ-title">曙光女神</div>
+      </div>
+    </div>
+      <span class="champ-role">坦克</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌/青梅：<a class="rel-link" href="champions/097_黛安娜.html"><strong>黛安娜</strong></a>（日与月的对立）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">太阳星灵宿主，拉霍拉克族</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/097_黛安娜.html"><img class="champ-avatar" src="assets/champion/Diana.png" alt="黛安娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/097_黛安娜.html">黛安娜</a></div>
+        <div class="champ-title">皎月女神</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌/青梅：<a class="rel-link" href="champions/077_蕾欧娜.html"><strong>蕾欧娜</strong></a>。月亮星灵宿主</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/021_潘森.html"><img class="champ-avatar" src="assets/champion/Pantheon.png" alt="潘森" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/021_潘森.html">潘森</a></div>
+        <div class="champ-title">不屈之枪</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">凡人阿特瑞斯，从星灵手中夺回身体，弑杀<a class="rel-link" href="champions/102_阿特罗克斯.html"><strong>阿特罗克斯</strong></a>（暗裔）</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">与暗裔<a class="rel-link" href="champions/102_阿特罗克斯.html"><strong>阿特罗克斯</strong></a>为死敌</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/047_塔里克.html"><img class="champ-avatar" src="assets/champion/Taric.png" alt="塔里克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/047_塔里克.html">塔里克</a></div>
+        <div class="champ-title">瓦洛兰之盾</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">保护星灵宿主，流放者</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/126_佐伊.html"><img class="champ-avatar" src="assets/champion/Zoe.png" alt="佐伊" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/126_佐伊.html">佐伊</a></div>
+        <div class="champ-title">暮光星灵</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">暮金星灵，天真调皮，穿越时空</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/118_奥瑞利安索尔.html"><strong>奥瑞利安·索尔</strong></a>有"友谊"（其实是囚禁者）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/118_奥瑞利安索尔.html"><img class="champ-avatar" src="assets/champion/AurelionSol.png" alt="奥瑞利安·索尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/118_奥瑞利安索尔.html">奥瑞利安·索尔</a></div>
+        <div class="champ-title">铸星龙王</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">被巨神峰星灵（<a class="rel-link" href="champions/126_佐伊.html"><strong>佐伊</strong></a>等）以皇冠囚禁，渴望复仇</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">创造星辰的宇宙巨龙</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/135_厄斐琉斯.html"><img class="champ-avatar" src="assets/champion/Aphelios.png" alt="厄斐琉斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/135_厄斐琉斯.html">厄斐琉斯</a></div>
+        <div class="champ-title">残月之肃</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">姐姐：拉露恩（月之教派祭司，背景人物）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">月之教派沉默战士，与<a class="rel-link" href="champions/097_黛安娜.html"><strong>黛安娜</strong></a>同信仰</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 比尔吉沃特 -->
+<section class="region" id="bilgewater">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#1abc9c,#16a085)">⚓</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/比尔吉沃特.html">比尔吉沃特</a></h2>
+      <p>海盗港湾·贸易、掠夺与深海恐怖的交汇点</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/046_厄运小姐.html"><img class="champ-avatar" src="assets/champion/MissFortune.png" alt="厄运小姐" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/046_厄运小姐.html">厄运小姐</a></div>
+        <div class="champ-title">赏金猎人</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">死敌：<a class="rel-link" href="champions/018_普朗克.html"><strong>普朗克</strong></a>（杀母之仇）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">曾与<a class="rel-link" href="champions/070_格雷福斯.html"><strong>格雷福斯</strong></a>、<a class="rel-link" href="champions/012_崔斯特.html"><strong>崔斯特</strong></a>合作</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/018_普朗克.html"><img class="champ-avatar" src="assets/champion/Gangplank.png" alt="普朗克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/018_普朗克.html">普朗克</a></div>
+        <div class="champ-title">海洋之灾</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">死敌：<a class="rel-link" href="champions/046_厄运小姐.html"><strong>厄运小姐</strong></a>。比尔吉沃特海盗王</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/012_崔斯特.html"><img class="champ-avatar" src="assets/champion/TwistedFate.png" alt="崔斯特" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/012_崔斯特.html">崔斯特</a></div>
+        <div class="champ-title">卡牌大师</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">搭档/挚友：<a class="rel-link" href="champions/070_格雷福斯.html"><strong>格雷福斯</strong></a>（曾因背叛入狱，后和解）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/046_厄运小姐.html"><strong>厄运小姐</strong></a>有过合作</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/129_派克.html"><img class="champ-avatar" src="assets/champion/Pyke.png" alt="派克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/129_派克.html">派克</a></div>
+        <div class="champ-title">血港鬼影</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">被船长背叛致死后从深渊复活的复仇亡灵</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">猎杀比尔吉沃特权贵名单上的人</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/093_诺提勒斯.html"><img class="champ-avatar" src="assets/champion/Nautilus.png" alt="诺提勒斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/093_诺提勒斯.html">诺提勒斯</a></div>
+        <div class="champ-title">深海泰坦</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">被抛弃的潜水员，化为深海复仇者</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/076_菲兹.html"><img class="champ-avatar" src="assets/champion/Fizz.png" alt="菲兹" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/076_菲兹.html">菲兹</a></div>
+        <div class="champ-title">潮汐海灵</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">约德尔人，深海游荡者</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/114_塔姆.html"><img class="champ-avatar" src="assets/champion/TahmKench.png" alt="塔姆·肯奇" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/114_塔姆.html">塔姆·肯奇</a></div>
+        <div class="champ-title">河流之王</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">恶魔，以欲望为食，与<a class="rel-link" href="champions/128_卡莎.html"><strong>卡莎</strong></a>背景有交集</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/116_俄洛伊.html"><img class="champ-avatar" src="assets/champion/Illaoi.png" alt="俄洛伊" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/116_俄洛伊.html">俄洛伊</a></div>
+        <div class="champ-title">海兽祭司</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">比尔吉沃特真理教派祭司，侍奉蛇之母娜伽卡波拉斯</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/018_普朗克.html"><strong>普朗克</strong></a>曾是旧情人</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 虚空 -->
+<section class="region" id="void">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#9b59b6,#4a0e4e)">◉</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/虚空·伊卡希亚.html">虚空</a></h2>
+      <p>无底深渊·吞噬一切的异界恐怖，监视者与虚空军团的领地</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/128_卡莎.html"><img class="champ-avatar" src="assets/champion/Kaisa.png" alt="卡莎" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/128_卡莎.html">卡莎</a></div>
+        <div class="champ-title">虚空之女</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">父亲：<a class="rel-link" href="champions/007_卡萨丁.html"><strong>卡萨丁</strong></a>。童年被虚空吞噬，与活体战甲共生</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">猎杀虚空生物，与<a class="rel-link" href="champions/150_贝蕾亚.html"><strong>贝蕾亚</strong></a>背景相关</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/007_卡萨丁.html"><img class="champ-avatar" src="assets/champion/Kassadin.png" alt="卡萨丁" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/007_卡萨丁.html">卡萨丁</a></div>
+        <div class="champ-title">虚空行者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">女儿：<a class="rel-link" href="champions/128_卡莎.html"><strong>卡莎</strong></a>。虚空裂缝守护者</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">仇敌：<a class="rel-link" href="champions/058_马尔扎哈.html"><strong>马尔扎哈</strong></a>（被其引入虚空）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/058_马尔扎哈.html"><img class="champ-avatar" src="assets/champion/Malzahar.png" alt="马尔扎哈" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/058_马尔扎哈.html">马尔扎哈</a></div>
+        <div class="champ-title">虚空先知</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">虚空的凡人先知，传播虚空降临</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">将<a class="rel-link" href="champions/007_卡萨丁.html"><strong>卡萨丁</strong></a>之女引入虚空</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/024_科加斯.html"><img class="champ-avatar" src="assets/champion/Chogath.png" alt="科加斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/024_科加斯.html">科加斯</a></div>
+        <div class="champ-title">虚空恐惧</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">虚空巨兽，吞噬成长</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/042_克格莫.html"><img class="champ-avatar" src="assets/champion/KogMaw.png" alt="克格莫" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/042_克格莫.html">克格莫</a></div>
+        <div class="champ-title">虚空掠夺者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">虚空野兽，被<a class="rel-link" href="champions/082_伊莉丝.html"><strong>伊莉丝</strong></a>（蜘蛛神）背景关联</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/084_卡兹克.html"><img class="champ-avatar" src="assets/champion/Khazix.png" alt="卡兹克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/084_卡兹克.html">卡兹克</a></div>
+        <div class="champ-title">虚空掠夺者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/096_雷恩加尔.html"><strong>雷恩加尔</strong></a>（猎手与猎物）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/096_雷恩加尔.html"><img class="champ-avatar" src="assets/champion/Rengar.png" alt="雷恩加尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/096_雷恩加尔.html">雷恩加尔</a></div>
+        <div class="champ-title">傲之追猎者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">宿敌：<a class="rel-link" href="champions/084_卡兹克.html"><strong>卡兹克</strong></a>。狮人猎手</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/108_维克斯.html"><img class="champ-avatar" src="assets/champion/Velkoz.png" alt="维克斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/108_维克斯.html">维克斯</a></div>
+        <div class="champ-title">虚空之眼</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">虚空监视者，侦查型</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/150_贝蕾亚.html"><img class="champ-avatar" src="assets/champion/Briar.png" alt="贝蕾亚" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/150_贝蕾亚.html">贝蕾亚</a></div>
+        <div class="champ-title">虚无禁脔</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">被暗影岛血魔法束缚的虚空造物，被释放后失控</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/146_贝尔维斯.html"><img class="champ-avatar" src="assets/champion/Belveth.png" alt="贝尔维斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/146_贝尔维斯.html">贝尔维斯</a></div>
+        <div class="champ-title">虚空女皇</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">虚空监视者化身/女皇，吞噬城邦</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">与<a class="rel-link" href="champions/128_卡莎.html"><strong>卡莎</strong></a>对立</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 以绪塔尔 -->
+<section class="region" id="ixtal">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#27ae60,#145a32)">🌿</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/以绪塔尔.html">以绪塔尔</a></h2>
+      <p>隐世丛林·元素魔法的古老城邦，以绪塔尔议会统治的秘境</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/133_奇亚娜.html"><img class="champ-avatar" src="assets/champion/Qiyana.png" alt="奇亚娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/133_奇亚娜.html">奇亚娜</a></div>
+        <div class="champ-title">元素女皇</div>
+      </div>
+    </div>
+      <span class="champ-role">刺客</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">以绪塔尔王室末女，图谋王位</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/148_米利欧.html"><img class="champ-avatar" src="assets/champion/Milio.png" alt="米利欧" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/148_米利欧.html">米利欧</a></div>
+        <div class="champ-title">以绪塔尔之子</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">以绪塔尔少年，温柔supporter，与<a class="rel-link" href="champions/133_奇亚娜.html"><strong>奇亚娜</strong></a>同族</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/130_妮蔻.html"><img class="champ-avatar" src="assets/champion/Neeko.png" alt="妮蔻" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/130_妮蔻.html">妮蔻</a></div>
+        <div class="champ-title">万花通灵</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">瓦斯塔亚变色龙族，游走各地</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/141_芮尔.html"><img class="champ-avatar" src="assets/champion/Rell.png" alt="芮尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/141_芮尔.html">芮尔</a></div>
+        <div class="champ-title">暗黑元首</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">以绪塔尔议会的实验受害者，骑乘铁骑</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/010_奈德丽.html"><img class="champ-avatar" src="assets/champion/Nidalee.png" alt="奈德丽" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/010_奈德丽.html">奈德丽</a></div>
+        <div class="champ-title">狂野女猎手</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">以绪塔尔丛林长大，与人形/豹形切换</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">曾与<a class="rel-link" href="champions/096_雷恩加尔.html"><strong>雷恩加尔</strong></a>有交集（丛林猎人）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/081_魔腾.html"><img class="champ-avatar" src="assets/champion/Nocturne.png" alt="魔腾" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/081_魔腾.html">魔腾</a></div>
+        <div class="champ-title">永恒梦魇</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">源自精神领域的恐惧</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 班德尔城 -->
+<section class="region" id="bandle">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#f1c40f,#f39c12)">✿</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/班德尔城.html">班德尔城</a></h2>
+      <p>约德尔人的家园·童话与魔法的隐世之地</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/016_提莫.html"><img class="champ-avatar" src="assets/champion/Teemo.png" alt="提莫" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/016_提莫.html">提莫</a></div>
+        <div class="champ-title">迅捷斥候</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/011_崔丝塔娜.html"><strong>崔丝塔娜</strong></a>是好友；班德尔城斥候</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/011_崔丝塔娜.html"><img class="champ-avatar" src="assets/champion/Tristana.png" alt="崔丝塔娜" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/011_崔丝塔娜.html">崔丝塔娜</a></div>
+        <div class="champ-title">麦林炮手</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">好友：<a class="rel-link" href="champions/016_提莫.html"><strong>提莫</strong></a>、<a class="rel-link" href="champions/060_兰博.html"><strong>兰博</strong></a>（暗恋她）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/060_兰博.html"><img class="champ-avatar" src="assets/champion/Rumble.png" alt="兰博" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/060_兰博.html">兰博</a></div>
+        <div class="champ-title">机械公敌</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-love">恋人</span><span class="rel-desc">暗恋：<a class="rel-link" href="champions/011_崔丝塔娜.html"><strong>崔丝塔娜</strong></a></span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/089_璐璐.html"><img class="champ-avatar" src="assets/champion/Lulu.png" alt="璐璐" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/089_璐璐.html">璐璐</a></div>
+        <div class="champ-title">仙灵女巫</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">伙伴：皮克斯（仙灵）。游历精神领域</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/027_维迦.html"><img class="champ-avatar" src="assets/champion/Veigar.png" alt="维迦" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/027_维迦.html">维迦</a></div>
+        <div class="champ-title">邪恶小法师</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">被虚空掳走后回归的约德尔人，追求"邪恶"</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/110_纳尔.html"><img class="champ-avatar" src="assets/champion/Gnar.png" alt="纳尔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/110_纳尔.html">纳尔</a></div>
+        <div class="champ-title">失落之王</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">冰封万年苏醒的原始约德尔人，可变大</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/132_悠米.html"><img class="champ-avatar" src="assets/champion/Yuumi.png" alt="悠米" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/132_悠米.html">悠米</a></div>
+        <div class="champ-title">魔法猫咪</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">主人：诺拉（失踪的魔女），寻找她</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<strong>布克</strong>（魔典）同行</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/094_赫卡里姆.html"><img class="champ-avatar" src="assets/champion/Hecarim.png" alt="赫卡里姆" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/094_赫卡里姆.html">赫卡里姆</a></div>
+        <div class="champ-title">战争之影</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">详见暗影岛</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 暗裔 -->
+<section class="region" id="darkin">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#8b0000,#2c0000)">▲</div>
+    <div class="region-title">
+      <h2><a class="region-link" href="regions/暗裔·流亡地.html">暗裔</a></h2>
+      <p>堕落的飞升者·被封印于武器中的腐化之神，横跨恕瑞玛与艾欧尼亚的古老灾祸</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/102_阿特罗克斯.html"><img class="champ-avatar" src="assets/champion/Aatrox.png" alt="阿特罗克斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/102_阿特罗克斯.html">阿特罗克斯</a></div>
+        <div class="champ-title">暗裔剑魔</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">被<a class="rel-link" href="champions/021_潘森.html"><strong>潘森</strong></a>（凡人阿特瑞斯）弑杀肉身</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">暗裔之首，以剑寄生宿主</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">与<a class="rel-link" href="champions/125_凯隐.html"><strong>拉亚斯特</strong></a>、<a class="rel-link" href="champions/090_维鲁斯.html"><strong>维鲁斯</strong></a>同族</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/125_凯隐.html"><img class="champ-avatar" src="assets/champion/Kayn.png" alt="拉亚斯特 / 凯隐" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/125_凯隐.html">拉亚斯特 / 凯隐</a></div>
+        <div class="champ-title">暗裔镰刀</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-master">师徒</span><span class="rel-desc">凯隐师从<a class="rel-link" href="champions/083_劫.html"><strong>劫</strong></a>（影流）</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">凯隐与暗裔拉亚斯特争夺身体控制权（两种形态）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/090_维鲁斯.html"><img class="champ-avatar" src="assets/champion/Varus.png" alt="维鲁斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/090_维鲁斯.html">维鲁斯</a></div>
+        <div class="champ-title">惩戒之箭</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">暗裔，附身于凡人瓦拉与艾欧菲亚（双宿主）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/025_索拉卡.html"><img class="champ-avatar" src="assets/champion/Soraka.png" alt="索拉卡" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/025_索拉卡.html">索拉卡</a></div>
+        <div class="champ-title">众星之子</div>
+      </div>
+    </div>
+      <span class="champ-role">辅助</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">曾以星灵之力对抗暗裔，后堕落为凡人</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">与<a class="rel-link" href="champions/080_阿狸.html"><strong>阿狸</strong></a>有交集（灵魂治愈主题）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/157_扎亨.html"><img class="champ-avatar" src="assets/champion/Zaahen.png" alt="扎亨" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/157_扎亨.html">扎亨 </a><span style="color:#0ac8b9;font-size:0.7em">★2025新英雄</span></div>
+        <div class="champ-title">不可分者</div>
+      </div>
+    </div>
+      <span class="champ-role">战士</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">原为飞升者，与<a class="rel-link" href="champions/125_凯隐.html"><strong>拉亚斯特</strong></a>、<a class="rel-link" href="champions/102_阿特罗克斯.html"><strong>阿特罗克斯</strong></a>、<a class="rel-link" href="champions/090_维鲁斯.html"><strong>维鲁斯</strong></a>同族（兄弟）</span></li>
+        <li class="rel-item"><span class="rel-type rel-ally">盟友</span><span class="rel-desc">少数保留理智的暗裔，曾与<a class="rel-link" href="champions/156_芸阿娜.html"><strong>芸阿娜</strong></a>、<a class="rel-link" href="champions/056_赵信.html"><strong>赵信</strong></a>、<a class="rel-link" href="champions/043_凯南.html"><strong>凯南</strong></a>合作对抗其他暗裔</span></li>
+        <li class="rel-item"><span class="rel-type rel-enemy">仇敌</span><span class="rel-desc">被<a class="rel-link" href="champions/040_乐芙兰.html"><strong>乐芙兰</strong></a>觊觎其武器，使用<strong>阿塔坎</strong>追猎</span></li>
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">封印于武器中。赵信为防止其落入乐芙兰之手自愿成为宿主，最终牺牲</span></li>
+        <li class="rel-item"><span class="rel-type rel-rival">宿敌</span><span class="rel-desc">曾与<a class="rel-link" href="champions/125_凯隐.html"><strong>拉亚斯特</strong></a>（暗裔兄弟）在山顶对决</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- 符文之地·流浪者 -->
+<section class="region" id="runeterra">
+  <div class="region-header">
+    <div class="region-emblem" style="background:linear-gradient(135deg,#95a5a6,#7f8c8d)">◈</div>
+    <div class="region-title">
+      <h2>符文之地·流浪者与其他</h2>
+      <p>无固定阵营归属或跨地区游历的英雄</p>
+    </div>
+  </div>
+  <div class="champions-grid">
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/022_瑞兹.html"><img class="champ-avatar" src="assets/champion/Ryze.png" alt="瑞兹" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/022_瑞兹.html">瑞兹</a></div>
+        <div class="champ-title">符文法师</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">守护世界符文，游历符文之地，与各阵营有交集</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/035_贾克斯.html"><img class="champ-avatar" src="assets/champion/Jax.png" alt="贾克斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/035_贾克斯.html">贾克斯</a></div>
+        <div class="champ-title">武器大师</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">来自以卡西奥佩娅（被诅咒）相关的遥远之地，最强角斗士</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/034_费德提克.html"><img class="champ-avatar" src="assets/champion/Fiddlesticks.png" alt="费德提克" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/034_费德提克.html">费德提克</a></div>
+        <div class="champ-title">远古恐惧</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">古老的恐惧恶魔，以十号符文复生</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/093_诺提勒斯.html"><img class="champ-avatar" src="assets/champion/Nautilus.png" alt="诺提勒斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/093_诺提勒斯.html">诺提勒斯</a></div>
+        <div class="champ-title">深海泰坦</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">详见比尔吉沃特</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/131_塞拉斯.html"><img class="champ-avatar" src="assets/champion/Sylas.png" alt="塞拉斯" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/131_塞拉斯.html">塞拉斯</a></div>
+        <div class="champ-title">解脱者</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">详见德玛西亚</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/151_彗.html"><img class="champ-avatar" src="assets/champion/Hwei.png" alt="彗" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/151_彗.html">彗 </a><span style="color:#0ac8b9;font-size:0.7em">★2023新英雄</span></div>
+        <div class="champ-title">无羁之灵</div>
+      </div>
+    </div>
+      <span class="champ-role">法师</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">来自以绪塔尔的魔法画师，以墨为武器</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/152_斯莫德.html"><img class="champ-avatar" src="assets/champion/Smolder.png" alt="斯莫德" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/152_斯莫德.html">斯莫德</a></div>
+        <div class="champ-title">小火龙</div>
+      </div>
+    </div>
+      <span class="champ-role">射手</span>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-family">亲族</span><span class="rel-desc">母亲：伊格莉（巨龙）。幼龙，与母亲分离</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/149_纳菲里.html"><img class="champ-avatar" src="assets/champion/Naafiri.png" alt="纳菲里" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/149_纳菲里.html">纳菲里</a></div>
+        <div class="champ-title">血犬</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">祖安血犬，与<a class="rel-link" href="champions/019_沃里克.html"><strong>沃里克</strong></a>背景相关（炼金）</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/150_贝蕾亚.html"><img class="champ-avatar" src="assets/champion/Briar.png" alt="贝蕾亚" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/150_贝蕾亚.html">贝蕾亚</a></div>
+        <div class="champ-title">虚无禁脔</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">详见虚空</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <img class="champ-avatar" src="assets/champion/Bard.png" alt="芭蕊" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';">
+      <div class="champ-card-info">
+        <div class="champ-name">芭蕊</div>
+        <div class="champ-title">血色魔女</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">诺克萨斯的血色魔女，控制血魔法</span></li>
+      </ul>
+    </div>
+
+    <div class="champ-card">
+      <div class="champ-card-header">
+      <a class="champ-avatar-link" href="champions/145_烈娜塔.html"><img class="champ-avatar" src="assets/champion/Renata.png" alt="烈娜塔" onerror="this.outerHTML=this.alt.substring(0,1)||'?';this.className='champ-avatar-fallback';"></a>
+      <div class="champ-card-info">
+        <div class="champ-name"><a href="champions/145_烈娜塔.html">烈娜塔</a></div>
+        <div class="champ-title">炼金男爵</div>
+      </div>
+    </div>
+      <ul class="rel-list">
+        <li class="rel-item"><span class="rel-type rel-other">其他</span><span class="rel-desc">详见祖安</span></li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>本梳理基于《英雄联盟》官方宇宙资料整理，涵盖截至2026年6月第173位英雄「灰烬驱魔人·洛克」。</p>
+  <p>关系类型包括：恋人、亲族、盟友、宿敌、仇敌、师徒、其他。部分背景人物（如弗蕾、奈尔斯）未作为可玩英雄登场。</p>
+  <p>数据来源：Riot Games 英雄联盟宇宙官网、双城之战动画、官方动态漫画《心魔》《挽歌》等。© Riot Games</p>
+</footer>
+
+</body>
+</html>

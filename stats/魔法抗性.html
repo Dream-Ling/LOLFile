@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔法抗性 | 英雄联盟属性机制详解</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  .formula{margin-top:12px;padding:12px 16px;background:rgba(0,90,130,0.15);border:1px solid rgba(0,90,130,0.25);border-radius:8px;font-size:0.88em;color:#5dade2;font-family:Consolas,monospace;line-height:1.8}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .tile .t-sub{font-size:0.68em;color:#5dade2}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+  .no-data{color:var(--dim);font-style:italic;font-size:0.85em;opacity:0.7}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><a href="../lol_item_stats_guide.html">📜 属性总览</a><div class="nav-arrows"><a href="护甲.html">← 护甲</a><a href="生命回复.html">生命回复 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#27ae60">🔷</div>
+    <div>
+      <h1>魔法抗性</h1>
+      <p class="sub">Magic Resist (MR)</p>
+      <div class="badges">
+        <span class="badge" style="border-color:#27ae60;color:#27ae60">🛡 防御属性</span>
+        <span class="badge">英雄联盟属性机制</span>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>机制说明</h2>
+    <div class="desc-line">减少受到的<strong>魔法伤害</strong>。机制与护甲相同，每点魔抗增加1%有效魔法生命值。对抗AP阵容的核心属性。可被法穿/百分比法穿削减。</div>
+  </div>
+  <div class="section"><h2>计算公式</h2><div class="formula">魔法伤害减免 = 魔抗 / (魔抗 + 100)<br>100魔抗 → 减伤50% | 200魔抗 → 减伤66.7%</div></div>
+  <div class="section">
+    <h2>代表装备</h2>
+    <div class="grid-tiles"><a class="tile" href="../items/自然之力.html"><img src="../assets/item/4401.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">自然之力</span></a><a class="tile" href="../items/水银之靴.html"><img src="../assets/item/3111.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">水银之靴</span></a><a class="tile" href="../items/女妖面纱.html"><img src="../assets/item/3102.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">女妖面纱</span></a><a class="tile" href="../items/深渊面具.html"><img src="../assets/item/328020.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">深渊面具</span></a></div>
+  </div>
+</div>
+<footer>英雄联盟资料库 · 属性机制详解 · 点击装备卡片可查看装备详情</footer>
+</body></html>

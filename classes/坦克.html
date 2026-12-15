@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>坦克 | 英雄联盟职业定位详解</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  ul.detail{list-style:none;padding:0}
+  ul.detail li{padding:6px 0 6px 20px;position:relative;line-height:1.7;font-size:0.9em;color:var(--dim)}
+  ul.detail li::before{content:'◆';position:absolute;left:2px;color:var(--gold);font-size:0.7em;top:10px}
+  .sub-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .sub-card{background:rgba(0,90,130,0.08);border:1px solid rgba(200,170,110,0.18);border-radius:10px;padding:14px}
+  .sub-card .s-name{color:var(--gold-light);font-weight:600;font-size:0.92em;margin-bottom:6px}
+  .sub-card .s-desc{color:var(--dim);font-size:0.8em;line-height:1.7}
+  .sub-card .s-ex{color:#5dade2;font-size:0.75em;margin-top:6px}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><div class="nav-arrows"><a href="射手.html">← 射手</a><a href="辅助.html">辅助 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#27ae60">🛡</div>
+    <div>
+      <h1>坦克</h1>
+      <p class="sub">Tank</p>
+      <div class="badges"><span class="badge" style="border-color:#27ae60;color:#27ae60">🛡 英雄职业</span><span class="badge">英雄联盟定位体系</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>职业定义</h2>
+    <div class="desc-line">团队的钢铁前排。坦克以极高的生命值与双抗吸收伤害，并依靠控制技能为队友创造输出空间。</div>
+  </div>
+  <div class="section">
+    <h2>细分流派</h2>
+    <div class="sub-list"><div class="sub-card"><div class="s-name">先锋坦克 Vanguard</div><div class="s-desc">强开团先手，冲入敌阵</div><div class="s-ex">代表：瑟庄妮、诺提勒斯、加里奥</div></div><div class="sub-card"><div class="s-name">守护坦克 Warden</div><div class="s-desc">贴身保排，反手控制</div><div class="s-ex">代表：布隆、塔里克、波比</div></div><div class="sub-card"><div class="s-name">法坦</div><div class="s-desc">兼具法术输出的前排</div><div class="s-ex">代表：塞恩、茂凯、奥恩</div></div></div>
+  </div>
+  <div class="section">
+    <h2>核心属性</h2>
+    <div class="grid-tiles"><a class="tile" href="../stats/生命值.html"><div class="fallback">📜</div><span class="t-name">生命值</span></a><a class="tile" href="../stats/护甲.html"><div class="fallback">📜</div><span class="t-name">护甲</span></a><a class="tile" href="../stats/魔法抗性.html"><div class="fallback">📜</div><span class="t-name">魔法抗性</span></a></div>
+  </div>
+  <div class="section">
+    <h2>主流基石符文</h2>
+    <div class="grid-tiles"><a class="tile" href="../runes/余震.html"><div class="fallback">📖</div><span class="t-name">余震</span></a><a class="tile" href="../runes/不灭之握.html"><div class="fallback">📖</div><span class="t-name">不灭之握</span></a><a class="tile" href="../runes/守护者.html"><div class="fallback">📖</div><span class="t-name">守护者</span></a></div>
+  </div>
+  <div class="section">
+    <h2>代表装备</h2>
+    <div class="grid-tiles"><a class="tile" href="../items/日炎圣盾.html"><img src="../assets/item/3068.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">日炎圣盾</span></a><a class="tile" href="../items/兰顿之兆.html"><img src="../assets/item/3143.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">兰顿之兆</span></a><a class="tile" href="../items/自然之力.html"><img src="../assets/item/4401.png" onerror="this.outerHTML='<div class=\'fallback\'>⚔</div>'"><span class="t-name">自然之力</span></a></div>
+  </div>
+  <div class="section">
+    <h2>该职业英雄（18）</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/002_内瑟斯.html" title="沙漠死神"><img src="../assets/champion/Nasus.png" onerror="this.outerHTML='<div class=\'fallback\'>内</div>'"><span class="t-name">内瑟斯</span><span class="t-meta">沙漠死神</span></a><a class="tile" href="../champions/004_努努.html" title="雪人双子"><img src="../assets/champion/Nunu.png" onerror="this.outerHTML='<div class=\'fallback\'>努</div>'"><span class="t-name">努努</span><span class="t-meta">雪人双子</span></a><a class="tile" href="../champions/009_塞恩.html" title="死亡颂唱者"><img src="../assets/champion/Sion.png" onerror="this.outerHTML='<div class=\'fallback\'>塞</div>'"><span class="t-name">塞恩</span><span class="t-meta">死亡颂唱者</span></a><a class="tile" href="../champions/015_拉莫斯.html" title="披甲龙龟"><img src="../assets/champion/Rammus.png" onerror="this.outerHTML='<div class=\'fallback\'>拉</div>'"><span class="t-name">拉莫斯</span><span class="t-meta">披甲龙龟</span></a><a class="tile" href="../champions/024_科加斯.html" title="虚空恐惧"><img src="../assets/champion/Chogath.png" onerror="this.outerHTML='<div class=\'fallback\'>科</div>'"><span class="t-name">科加斯</span><span class="t-meta">虚空恐惧</span></a><a class="tile" href="../champions/036_辛吉德.html" title="炼金狂人"><img src="../assets/champion/Singed.png" onerror="this.outerHTML='<div class=\'fallback\'>辛</div>'"><span class="t-name">辛吉德</span><span class="t-meta">炼金狂人</span></a><a class="tile" href="../champions/037_阿木木.html" title="殇之木乃伊"><img src="../assets/champion/Amumu.png" onerror="this.outerHTML='<div class=\'fallback\'>阿</div>'"><span class="t-name">阿木木</span><span class="t-meta">殇之木乃伊</span></a><a class="tile" href="../champions/044_加里奥.html" title="正义巨像"><img src="../assets/champion/Galio.png" onerror="this.outerHTML='<div class=\'fallback\'>加</div>'"><span class="t-name">加里奥</span><span class="t-meta">正义巨像</span></a><a class="tile" href="../champions/051_慎.html" title="暮光之眼"><img src="../assets/champion/Shen.png" onerror="this.outerHTML='<div class=\'fallback\'>慎</div>'"><span class="t-name">慎</span><span class="t-meta">暮光之眼</span></a><a class="tile" href="../champions/054_波比.html" title="圣锤之毅"><img src="../assets/champion/Poppy.png" onerror="this.outerHTML='<div class=\'fallback\'>波</div>'"><span class="t-name">波比</span><span class="t-meta">圣锤之毅</span></a><a class="tile" href="../champions/068_斯卡纳.html" title="水晶先锋"><img src="../assets/champion/Skarner.png" onerror="this.outerHTML='<div class=\'fallback\'>斯</div>'"><span class="t-name">斯卡纳</span><span class="t-meta">水晶先锋</span></a><a class="tile" href="../champions/075_茂凯.html" title="树灵"><img src="../assets/champion/Maokai.png" onerror="this.outerHTML='<div class=\'fallback\'>茂</div>'"><span class="t-name">茂凯</span><span class="t-meta">树灵</span></a><a class="tile" href="../champions/077_蕾欧娜.html" title="曙光女神"><img src="../assets/champion/Leona.png" onerror="this.outerHTML='<div class=\'fallback\'>蕾</div>'"><span class="t-name">蕾欧娜</span><span class="t-meta">曙光女神</span></a><a class="tile" href="../champions/088_瑟庄妮.html" title="凛冬之爪"><img src="../assets/champion/Sejuani.png" onerror="this.outerHTML='<div class=\'fallback\'>瑟</div>'"><span class="t-name">瑟庄妮</span><span class="t-meta">凛冬之爪</span></a><a class="tile" href="../champions/093_诺提勒斯.html" title="深海泰坦"><img src="../assets/champion/Nautilus.png" onerror="this.outerHTML='<div class=\'fallback\'>诺</div>'"><span class="t-name">诺提勒斯</span><span class="t-meta">深海泰坦</span></a><a class="tile" href="../champions/100_扎克.html" title="生化魔人"><img src="../assets/champion/Zac.png" onerror="this.outerHTML='<div class=\'fallback\'>扎</div>'"><span class="t-name">扎克</span><span class="t-meta">生化魔人</span></a><a class="tile" href="../champions/127_奥恩.html" title="山隐之焰"><img src="../assets/champion/Ornn.png" onerror="this.outerHTML='<div class=\'fallback\'>奥</div>'"><span class="t-name">奥恩</span><span class="t-meta">山隐之焰</span></a><a class="tile" href="../champions/141_芮尔.html" title="暗黑元首"><img src="../assets/champion/Rell.png" onerror="this.outerHTML='<div class=\'fallback\'>芮</div>'"><span class="t-name">芮尔</span><span class="t-meta">暗黑元首</span></a></div>
+  </div>
+
+</div>
+<footer>英雄联盟资料库 · 职业定位图鉴 · 点击卡片可查看英雄/符文/装备详情</footer>
+</body></html>

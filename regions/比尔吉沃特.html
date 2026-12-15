@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>比尔吉沃特 | 英雄联盟地区阵营</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  .formula{margin-top:12px;padding:12px 16px;background:rgba(0,90,130,0.15);border:1px solid rgba(0,90,130,0.25);border-radius:8px;font-size:0.88em;color:#5dade2;font-family:Consolas,monospace;line-height:1.8}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .tile .t-sub{font-size:0.68em;color:#5dade2}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+  .no-data{color:var(--dim);font-style:italic;font-size:0.85em;opacity:0.7}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><a href="../lol_runeterra_map.html">🗺 符文之地地图</a><div class="nav-arrows"><a href="巨神峰.html">← 巨神峰</a><a href="虚空·伊卡希亚.html">虚空·伊卡希亚 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#1abc9c">⚓</div>
+    <div>
+      <h1>比尔吉沃特</h1>
+      <p class="sub">Bilgewater</p>
+      <div class="badges"><span class="badge">港口</span><span class="badge">海盗</span><span class="badge">深海</span><span class="badge">贸易</span><span class="badge">9 位英雄</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>地区简介</h2>
+    <div class="desc-line">东部海湾的港口城市群，海盗、走私与深海恐怖的交汇点。娜伽卡波拉斯信仰的中心。</div>
+  </div>
+  <div class="section">
+    <h2>地区英雄（9）</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/116_俄洛伊.html" title="海兽祭司"><img src="../assets/champion/Illaoi.png" onerror="this.outerHTML='<div class=\'fallback\'>俄</div>'"><span class="t-name">俄洛伊</span><span class="t-meta">海兽祭司</span></a><a class="tile" href="../champions/046_厄运小姐.html" title="赏金猎人"><img src="../assets/champion/MissFortune.png" onerror="this.outerHTML='<div class=\'fallback\'>厄</div>'"><span class="t-name">厄运小姐</span><span class="t-meta">赏金猎人</span></a><a class="tile" href="../champions/114_塔姆.html" title="河流之王"><img src="../assets/champion/TahmKench.png" onerror="this.outerHTML='<div class=\'fallback\'>塔</div>'"><span class="t-name">塔姆</span><span class="t-meta">河流之王</span></a><a class="tile" href="../champions/012_崔斯特.html" title="卡牌大师"><img src="../assets/champion/TwistedFate.png" onerror="this.outerHTML='<div class=\'fallback\'>崔</div>'"><span class="t-name">崔斯特</span><span class="t-meta">卡牌大师</span></a><a class="tile" href="../champions/018_普朗克.html" title="海洋之灾"><img src="../assets/champion/Gangplank.png" onerror="this.outerHTML='<div class=\'fallback\'>普</div>'"><span class="t-name">普朗克</span><span class="t-meta">海洋之灾</span></a><a class="tile" href="../champions/070_格雷福斯.html" title="法外狂徒"><img src="../assets/champion/Graves.png" onerror="this.outerHTML='<div class=\'fallback\'>格</div>'"><span class="t-name">格雷福斯</span><span class="t-meta">法外狂徒</span></a><a class="tile" href="../champions/129_派克.html" title="血港鬼影"><img src="../assets/champion/Pyke.png" onerror="this.outerHTML='<div class=\'fallback\'>派</div>'"><span class="t-name">派克</span><span class="t-meta">血港鬼影</span></a><a class="tile" href="../champions/076_菲兹.html" title="潮汐海灵"><img src="../assets/champion/Fizz.png" onerror="this.outerHTML='<div class=\'fallback\'>菲</div>'"><span class="t-name">菲兹</span><span class="t-meta">潮汐海灵</span></a><a class="tile" href="../champions/093_诺提勒斯.html" title="深海泰坦"><img src="../assets/champion/Nautilus.png" onerror="this.outerHTML='<div class=\'fallback\'>诺</div>'"><span class="t-name">诺提勒斯</span><span class="t-meta">深海泰坦</span></a></div>
+  </div>
+</div>
+<footer>英雄联盟资料库 · 地区阵营图鉴 · 点击英雄头像查看英雄详情</footer>
+</body></html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>符文之地·阵营方位地图 | 英雄联盟</title>
+<style>
+  :root{
+    --gold:#c8aa6e;
+    --gold-light:#f0e6d2;
+    --bg:#0a1428;
+    --text:#fef7e0;
+    --text-dim:#a09b8c;
+    --ocean:#0d3b66;
+    --ocean-dark:#062036;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+    background:radial-gradient(ellipse at center,#0a1428 0%,#1a2332 100%);
+    color:var(--text);
+    min-height:100vh;
+    background-attachment:fixed;
+  }
+  .header{
+    text-align:center;
+    padding:40px 20px 25px;
+    border-bottom:1px solid rgba(200,170,110,0.3);
+  }
+  .header h1{
+    font-size:2.4em;
+    background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+    letter-spacing:3px;
+    margin-bottom:8px;
+  }
+  .header p{
+    color:var(--text-dim);
+    font-size:0.95em;
+  }
+  .map-container{
+    position:relative;
+    max-width:1100px;
+    margin:30px auto;
+    padding:0 20px;
+  }
+  .map-wrapper{
+    position:relative;
+    background:linear-gradient(180deg,#062036 0%,#0d3b66 50%,#062036 100%);
+    border:2px solid rgba(200,170,110,0.3);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 0 40px rgba(0,0,0,0.6),inset 0 0 60px rgba(0,0,0,0.4);
+  }
+  .map-svg{
+    display:block;
+    width:100%;
+    height:auto;
+  }
+  /* 海洋装饰 */
+  .ocean-text{
+    fill:rgba(255,255,255,0.04);
+    font-size:13px;
+    font-style:italic;
+    letter-spacing:2px;
+  }
+  /* 地区标记 */
+  .region-marker{
+    cursor:pointer;
+    transition:all 0.3s ease;
+  }
+  .region-marker:hover .marker-pulse{
+    animation:pulse 1.5s infinite;
+    transform-origin:center;
+  }
+  .region-marker:hover .marker-label{
+    fill:var(--gold-light);
+    font-weight:bold;
+  }
+  .marker-circle{
+    transition:all 0.3s;
+    filter:drop-shadow(0 0 6px currentColor);
+  }
+  .marker-pulse{
+    opacity:0;
+    transform-origin:center;
+  }
+  .region-marker:hover .marker-pulse{
+    opacity:0.6;
+    animation:pulse 1.5s infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(1);opacity:0.6}
+    100%{transform:scale(2.5);opacity:0}
+  }
+  .marker-label{
+    fill:var(--text);
+    font-size:14px;
+    font-weight:600;
+    text-anchor:middle;
+    pointer-events:none;
+    transition:all 0.3s;
+    text-shadow:0 0 8px rgba(0,0,0,0.8);
+  }
+  .marker-sub{
+    fill:var(--text-dim);
+    font-size:9px;
+    text-anchor:middle;
+    pointer-events:none;
+  }
+  /* 信息面板 */
+  .info-panel{
+    position:absolute;
+    top:20px;
+    right:20px;
+    width:280px;
+    background:rgba(10,20,40,0.95);
+    border:1px solid var(--gold);
+    border-radius:10px;
+    padding:0;
+    opacity:0;
+    transform:translateX(20px);
+    transition:all 0.4s ease;
+    pointer-events:none;
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+    backdrop-filter:blur(10px);
+    z-index:10;
+  }
+  .info-panel.active{
+    opacity:1;
+    transform:translateX(0);
+    pointer-events:auto;
+  }
+  .info-header{
+    padding:14px 16px;
+    border-bottom:1px solid rgba(200,170,110,0.3);
+    border-radius:10px 10px 0 0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .info-emblem{
+    width:32px;height:32px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.2em;
+    flex-shrink:0;
+  }
+  .info-title{
+    font-size:1.15em;
+    color:var(--gold-light);
+    font-weight:bold;
+  }
+  .info-subtitle{
+    font-size:0.75em;
+    color:var(--text-dim);
+  }
+  .info-body{
+    padding:12px 16px;
+    font-size:0.85em;
+    line-height:1.7;
+    color:var(--text-dim);
+  }
+  .info-body strong{color:var(--gold-light)}
+  .info-meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:8px;
+  }
+  .info-tag{
+    font-size:0.7em;
+    padding:2px 8px;
+    border-radius:8px;
+    background:rgba(200,170,110,0.15);
+    color:var(--gold-light);
+  }
+  .info-close{
+    position:absolute;
+    top:8px;right:10px;
+    cursor:pointer;
+    color:var(--text-dim);
+    font-size:1.2em;
+    transition:color 0.2s;
+    border:none;
+    background:none;
+  }
+  .info-close:hover{color:var(--gold-light)}
+  /* 图例 */
+  .legend{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-top:20px;
+    padding:15px;
+    background:rgba(0,0,0,0.3);
+    border-radius:8px;
+    border:1px solid rgba(200,170,110,0.15);
+  }
+  .legend-item{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-size:0.8em;
+    color:var(--text-dim);
+    cursor:pointer;
+    padding:4px 10px;
+    border-radius:15px;
+    transition:all 0.2s;
+  }
+  .legend-item:hover{
+    background:rgba(200,170,110,0.1);
+    color:var(--gold-light);
+  }
+  .legend-dot{
+    width:12px;height:12px;
+    border-radius:50%;
+    flex-shrink:0;
+    box-shadow:0 0 6px currentColor;
+  }
+  .compass{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    width:80px;
+    height:80px;
+    opacity:0.6;
+  }
+  footer{
+    text-align:center;
+    padding:30px 20px;
+    color:var(--text-dim);
+    font-size:0.8em;
+    border-top:1px solid rgba(200,170,110,0.2);
+    margin-top:30px;
+  }
+  @media(max-width:768px){
+    .info-panel{position:static;width:auto;margin:15px;transform:none;opacity:1}
+    .info-panel:not(.active){display:none}
+    .header h1{font-size:1.6em}
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <h1>符文之地 · 阵营方位图</h1>
+  <p>英雄联盟十三大地区阵营地理分布 · 点击标记查看详情</p>
+</header>
+
+<div class="map-container">
+  <div class="map-wrapper">
+
+    <svg class="map-svg" viewBox="0 0 1000 650" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <!-- 海洋波纹渐变 -->
+        <radialGradient id="oceanGrad" cx="50%" cy="50%" r="70%">
+          <stop offset="0%" stop-color="#0d3b66" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#062036" stop-opacity="0.9"/>
+        </radialGradient>
+        <!-- 大陆渐变 -->
+        <linearGradient id="landGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#2d4a3e" stop-opacity="0.9"/>
+          <stop offset="50%" stop-color="#3a5a40" stop-opacity="0.85"/>
+          <stop offset="100%" stop-color="#2d4a3e" stop-opacity="0.9"/>
+        </linearGradient>
+        <linearGradient id="desertGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c89b3c" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#a67c26" stop-opacity="0.6"/>
+        </linearGradient>
+        <linearGradient id="iceGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#a8d8ea" stop-opacity="0.6"/>
+          <stop offset="100%" stop-color="#74b9ff" stop-opacity="0.4"/>
+        </linearGradient>
+        <linearGradient id="jungleGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#1b5e20" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#0d3812" stop-opacity="0.7"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 海洋背景 -->
+      <rect width="1000" height="650" fill="url(#oceanGrad)"/>
+
+      <!-- 海洋装饰文字 -->
+      <text class="ocean-text" x="150" y="60">西 海</text>
+      <text class="ocean-text" x="500" y="40">守 卫 之 海</text>
+      <text class="ocean-text" x="850" y="60">东 海</text>
+      <text class="ocean-text" x="120" y="630">警备之海</text>
+      <text class="ocean-text" x="880" y="630">征服之海</text>
+
+      <!-- ==================== 大陆轮廓 ==================== -->
+
+      <!-- 主大陆（符文之地主大陆） -->
+      <!-- 北部冰原（弗雷尔卓德区域） -->
+      <path d="M 180,80 Q 280,60 400,75 Q 520,65 620,85 L 650,140 Q 600,170 530,165 L 420,170 Q 340,165 260,150 L 180,130 Z"
+            fill="url(#iceGrad)" stroke="rgba(116,185,255,0.5)" stroke-width="1.5"/>
+
+      <!-- 西部大陆（德玛西亚 + 暗影岛海域） -->
+      <path d="M 150,140 Q 120,200 130,280 Q 140,360 170,420 Q 200,460 240,480 L 280,470 Q 300,420 290,350 Q 285,280 270,220 Q 260,180 240,155 L 180,140 Z"
+            fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+
+      <!-- 中部大陆（皮尔特沃夫/祖安海峡地带 + 北接弗雷尔卓德） -->
+      <path d="M 380,170 Q 370,230 390,290 Q 410,340 440,360 L 470,350 Q 490,310 485,260 Q 480,210 460,175 Z"
+            fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+
+      <!-- 东部大陆（诺克萨斯大陆） -->
+      <path d="M 520,170 Q 560,180 600,200 Q 660,220 700,260 Q 740,310 750,370 Q 745,430 720,470 Q 690,500 650,510 L 600,500 Q 560,480 530,440 Q 505,400 495,350 Q 485,290 490,240 Q 500,195 520,170 Z"
+            fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+
+      <!-- 南部沙漠（恕瑞玛） -->
+      <path d="M 240,470 Q 280,475 340,485 Q 400,490 460,490 Q 520,490 580,495 Q 630,500 650,510 Q 620,540 560,560 Q 480,575 400,570 Q 320,565 270,550 Q 230,530 230,500 Z"
+            fill="url(#desertGrad)" stroke="rgba(200,155,60,0.5)" stroke-width="1.5"/>
+
+      <!-- 东南丛林（以绪塔尔，从恕瑞玛东南延伸） -->
+      <path d="M 580,495 Q 640,505 690,510 Q 720,520 740,540 Q 750,570 730,595 Q 700,610 660,600 Q 620,585 600,565 Q 585,540 580,510 Z"
+            fill="url(#jungleGrad)" stroke="rgba(27,94,32,0.6)" stroke-width="1.5"/>
+
+      <!-- 巨神峰山脉（东部大陆东南） -->
+      <path d="M 700,470 Q 720,460 740,470 L 745,490 L 735,500 L 720,495 Z"
+            fill="#8e7c5a" stroke="rgba(200,170,110,0.6)" stroke-width="1.5"/>
+      <path d="M 740,470 L 748,455 L 752,475 L 745,490 Z"
+            fill="#a8967a" stroke="rgba(200,170,110,0.6)" stroke-width="1.5"/>
+
+      <!-- 艾欧尼亚群岛（东部海外岛屿） -->
+      <path d="M 830,220 Q 860,210 885,225 Q 905,240 910,265 Q 905,290 880,300 Q 850,305 825,290 Q 815,265 820,240 Z"
+            fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+      <path d="M 870,310 Q 890,305 905,315 Q 915,325 910,340 Q 895,348 875,343 Q 865,330 868,318 Z"
+            fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+
+      <!-- 暗影岛（西部海域岛屿） -->
+      <path d="M 70,280 Q 90,270 110,280 Q 125,295 120,315 Q 105,325 85,320 Q 70,305 68,290 Z"
+            fill="#2c3e50" stroke="rgba(100,120,140,0.6)" stroke-width="1.5" opacity="0.8"/>
+
+      <!-- 比尔吉沃特（东部海湾群岛） -->
+      <path d="M 820,370 Q 845,365 865,375 Q 875,390 870,405 Q 855,415 835,410 Q 820,398 818,385 Z"
+            fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+      <circle cx="885" cy="395" r="5" fill="url(#landGrad)" stroke="rgba(200,170,110,0.4)" stroke-width="1"/>
+
+      <!-- 虚空裂缝区域（北部冰原之上/地下） -->
+      <ellipse cx="450" cy="95" rx="60" ry="25" fill="rgba(155,89,182,0.2)" stroke="rgba(155,89,182,0.5)" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+      <!-- 班德尔城（精神领域，虚线圆表示神秘位置） -->
+      <circle cx="350" cy="320" r="25" fill="rgba(241,196,15,0.1)" stroke="rgba(241,196,15,0.4)" stroke-width="1.5" stroke-dasharray="3,3"/>
+
+      <!-- ==================== 阵营标记 ==================== -->
+
+      <!-- 弗雷尔卓德 -->
+      <g class="region-marker" data-region="freljord" transform="translate(400,120)">
+        <circle class="marker-pulse" r="12" fill="#74b9ff"/>
+        <circle class="marker-circle" r="9" fill="#74b9ff" stroke="#a8d8ea" stroke-width="2"/>
+        <text class="marker-label" y="-18">弗雷尔卓德</text>
+        <text class="marker-sub" y="28">Freljord</text>
+      </g>
+
+      <!-- 德玛西亚 -->
+      <g class="region-marker" data-region="demacia" transform="translate(210,290)">
+        <circle class="marker-pulse" r="12" fill="#3b7dd8"/>
+        <circle class="marker-circle" r="9" fill="#3b7dd8" stroke="#5dade2" stroke-width="2"/>
+        <text class="marker-label" y="-18">德玛西亚</text>
+        <text class="marker-sub" y="28">Demacia</text>
+      </g>
+
+      <!-- 诺克萨斯 -->
+      <g class="region-marker" data-region="noxus" transform="translate(620,330)">
+        <circle class="marker-pulse" r="12" fill="#c0392b"/>
+        <circle class="marker-circle" r="9" fill="#c0392b" stroke="#e74c3c" stroke-width="2"/>
+        <text class="marker-label" y="-18">诺克萨斯</text>
+        <text class="marker-sub" y="28">Noxus</text>
+      </g>
+
+      <!-- 皮尔特沃夫 -->
+      <g class="region-marker" data-region="piltover" transform="translate(440,265)">
+        <circle class="marker-pulse" r="12" fill="#00b4d8"/>
+        <circle class="marker-circle" r="9" fill="#00b4d8" stroke="#48cae4" stroke-width="2"/>
+        <text class="marker-label" y="-18">皮尔特沃夫</text>
+        <text class="marker-sub" y="28">Piltover</text>
+      </g>
+
+      <!-- 祖安 (皮城下方) -->
+      <g class="region-marker" data-region="zaun" transform="translate(440,320)">
+        <circle class="marker-pulse" r="10" fill="#2ecc71"/>
+        <circle class="marker-circle" r="7" fill="#2ecc71" stroke="#58d68d" stroke-width="2"/>
+        <text class="marker-label" y="22">祖安</text>
+        <text class="marker-sub" y="-12">Zaun</text>
+      </g>
+
+      <!-- 恕瑞玛 -->
+      <g class="region-marker" data-region="shurima" transform="translate(430,525)">
+        <circle class="marker-pulse" r="12" fill="#f39c12"/>
+        <circle class="marker-circle" r="9" fill="#f39c12" stroke="#f5b041" stroke-width="2"/>
+        <text class="marker-label" y="-18">恕瑞玛</text>
+        <text class="marker-sub" y="28">Shurima</text>
+      </g>
+
+      <!-- 艾欧尼亚 -->
+      <g class="region-marker" data-region="ionia" transform="translate(865,260)">
+        <circle class="marker-pulse" r="12" fill="#e8a87c"/>
+        <circle class="marker-circle" r="9" fill="#e8a87c" stroke="#f0c8a0" stroke-width="2"/>
+        <text class="marker-label" y="-18">艾欧尼亚</text>
+        <text class="marker-sub" y="28">Ionia</text>
+      </g>
+
+      <!-- 暗影岛 -->
+      <g class="region-marker" data-region="shadow" transform="translate(90,300)">
+        <circle class="marker-pulse" r="12" fill="#2c3e50"/>
+        <circle class="marker-circle" r="9" fill="#34495e" stroke="#5d6d7e" stroke-width="2"/>
+        <text class="marker-label" y="-18">暗影岛</text>
+        <text class="marker-sub" y="28">Shadow Isles</text>
+      </g>
+
+      <!-- 巨神峰 -->
+      <g class="region-marker" data-region="targon" transform="translate(745,475)">
+        <circle class="marker-pulse" r="12" fill="#9b59b6"/>
+        <circle class="marker-circle" r="9" fill="#9b59b6" stroke="#bb8fce" stroke-width="2"/>
+        <text class="marker-label" y="-18">巨神峰</text>
+        <text class="marker-sub" y="28">Mount Targon</text>
+      </g>
+
+      <!-- 比尔吉沃特 -->
+      <g class="region-marker" data-region="bilgewater" transform="translate(845,390)">
+        <circle class="marker-pulse" r="12" fill="#1abc9c"/>
+        <circle class="marker-circle" r="9" fill="#1abc9c" stroke="#48c9b0" stroke-width="2"/>
+        <text class="marker-label" y="-18">比尔吉沃特</text>
+        <text class="marker-sub" y="28">Bilgewater</text>
+      </g>
+
+      <!-- 以绪塔尔 -->
+      <g class="region-marker" data-region="ixtal" transform="translate(680,555)">
+        <circle class="marker-pulse" r="12" fill="#27ae60"/>
+        <circle class="marker-circle" r="9" fill="#27ae60" stroke="#58d68d" stroke-width="2"/>
+        <text class="marker-label" y="-18">以绪塔尔</text>
+        <text class="marker-sub" y="28">Ixtal</text>
+      </g>
+
+      <!-- 虚空 -->
+      <g class="region-marker" data-region="void" transform="translate(450,95)">
+        <circle class="marker-pulse" r="12" fill="#8e44ad"/>
+        <circle class="marker-circle" r="9" fill="#8e44ad" stroke="#bb8fce" stroke-width="2"/>
+        <text class="marker-label" y="-18">虚空·伊卡希亚</text>
+        <text class="marker-sub" y="28">The Void</text>
+      </g>
+
+      <!-- 班德尔城 -->
+      <g class="region-marker" data-region="bandle" transform="translate(350,320)">
+        <circle class="marker-pulse" r="12" fill="#f1c40f"/>
+        <circle class="marker-circle" r="9" fill="#f1c40f" stroke="#f7dc6f" stroke-width="2"/>
+        <text class="marker-label" y="-18">班德尔城</text>
+        <text class="marker-sub" y="28">Bandle City</text>
+      </g>
+
+      <!-- 暗裔（跨地区·标注恕瑞玛与艾欧尼亚之间） -->
+      <g class="region-marker" data-region="darkin" transform="translate(700,200)">
+        <circle class="marker-pulse" r="12" fill="#8b0000"/>
+        <circle class="marker-circle" r="9" fill="#8b0000" stroke="#cd5c5c" stroke-width="2"/>
+        <text class="marker-label" y="-18">暗裔·流亡地</text>
+        <text class="marker-sub" y="28">Darkin</text>
+      </g>
+
+      <!-- 指南针 -->
+      <g class="compass">
+        <circle cx="40" cy="40" r="35" fill="none" stroke="rgba(200,170,110,0.4)" stroke-width="1.5"/>
+        <path d="M 40,12 L 44,38 L 40,34 L 36,38 Z" fill="rgba(200,170,110,0.6)"/>
+        <path d="M 40,68 L 44,42 L 40,46 L 36,42 Z" fill="rgba(160,155,140,0.4)"/>
+        <text x="40" y="9" fill="rgba(200,170,110,0.7)" font-size="10" text-anchor="middle" font-weight="bold">N</text>
+        <text x="40" y="76" fill="rgba(160,155,140,0.4)" font-size="8" text-anchor="middle">S</text>
+        <text x="75" y="43" fill="rgba(160,155,140,0.4)" font-size="8" text-anchor="middle">E</text>
+        <text x="5" y="43" fill="rgba(160,155,140,0.4)" font-size="8" text-anchor="middle">W</text>
+      </g>
+
+    </svg>
+
+    <!-- 信息面板 -->
+    <div class="info-panel" id="infoPanel">
+      <button class="info-close" id="closeBtn">&times;</button>
+      <div class="info-header" id="infoHeader"></div>
+      <div class="info-body" id="infoBody"></div>
+    </div>
+
+  </div>
+
+  <!-- 图例 -->
+  <div class="legend" id="legend"></div>
+</div>
+
+<footer>
+  <p>本地图基于《英雄联盟》符文之地官方地理设定绘制，方位为示意性标注</p>
+  <p>大陆轮廓为艺术化简化，非精确比例。© Riot Games · 符文之地世界</p>
+</footer>
+
+<script>
+  const regionData = {
+    demacia:{
+      name:'德玛西亚',en:'Demacia',emblem:'🏛',color:'#3b7dd8',
+      desc:'位于符文之地西部沿海的禁魔王国，以秩序、正义、禁魔石为核心。群山环绕，与诺克萨斯长期对立。',
+      tags:['禁魔石','王权','光明哨兵','搜魔人'],
+      heroes:'盖伦、拉克丝、嘉文四世、薇恩、洛克(2026)、卢锡安、赛娜'
+    },
+    noxus:{
+      name:'诺克萨斯',en:'Noxus',emblem:'⚔',color:'#c0392b',
+      desc:'位于大陆东部的军事帝国，崇尚力量至上，不断扩张征服。内部暗藏黑玫瑰组织的千年阴谋。',
+      tags:['军事帝国','扩张','黑玫瑰','力量至上'],
+      heroes:'德莱厄斯、斯维因、乐芙兰、卡特琳娜、安贝萨(2024)、梅尔(2025)'
+    },
+    ionia:{
+      name:'艾欧尼亚',en:'Ionia',emblem:'✦',color:'#e8a87c',
+      desc:'位于东部海外的群岛之地，被称为"初生之土"。精神与物质领域交汇，均衡教派、影流、武僧的家园。',
+      tags:['初生之土','精神领域','均衡','武僧'],
+      heroes:'亚索、永恩、阿卡丽、慎、劫、芸阿娜(2025)、艾瑞莉娅'
+    },
+    piltover:{
+      name:'皮尔特沃夫',en:'Piltover',color:'#00b4d8',emblem:'⚙',
+      desc:'横跨大陆中部海峡的进步之城，科技与海克斯的发源地。与祖安上下相依又对立（双城之战）。',
+      tags:['海克斯科技','进步之城','议会','双城之战'],
+      heroes:'杰斯、凯特琳、蔚、维克托、黑默丁格、梅尔(2025)'
+    },
+    zaun:{
+      name:'祖安',en:'Zaun',color:'#2ecc71',emblem:'☣',
+      desc:'皮尔特沃夫正下方的地下城，炼金与污染的温床。疯狂科学、地下角斗、化学贸易的聚集地。',
+      tags:['炼金','污染','地下城','疯狂科学'],
+      heroes:'辛吉德、沃里克、金克丝、艾克、厄加特、烈娜塔'
+    },
+    freljord:{
+      name:'弗雷尔卓德',en:'Freljord',color:'#74b9ff',emblem:'❄',
+      desc:'大陆北部的冰封冻土，三部落（阿瓦罗萨、凛冬之爪、霜卫）纷争不断，半神与兽灵行者的故土。',
+      tags:['冰原','三部落','半神','兽灵'],
+      heroes:'艾希、瑟庄妮、丽桑卓、奥恩、乌迪尔、阿萝拉(2024)'
+    },
+    shurima:{
+      name:'恕瑞玛',en:'Shurima',color:'#f39c12',emblem:'☀',
+      desc:'大陆南部的浩瀚沙漠，曾经的飞升者帝国故土。太阳圆盘与暗裔的源头，皇帝阿兹尔复辟之地。',
+      tags:['沙漠','飞升者','太阳圆盘','暗裔源头'],
+      heroes:'阿兹尔、内瑟斯、雷克顿、泽拉斯、希维尔、塔莉垭'
+    },
+    shadow:{
+      name:'暗影岛',en:'Shadow Isles',color:'#34495e',emblem:'☠',
+      desc:'西部海域的诅咒之地，原名福光岛。因佛耶戈的破败之咒化为黑雾弥漫的死亡之域。',
+      tags:['黑雾','破败','亡灵','诅咒'],
+      heroes:'佛耶戈、伊索尔德、锤石、赫卡里姆、卡莉丝塔、格温、莫德凯撒'
+    },
+    targon:{
+      name:'巨神峰',en:'Mount Targon',color:'#9b59b6',emblem:'✧',
+      desc:'大陆东南的巍峨神山，星灵与凡人的交汇之地。日（蕾欧娜）与月（黛安娜）之选的对立核心。',
+      tags:['星灵','日月','飞升','神话'],
+      heroes:'蕾欧娜、黛安娜、潘森、佐伊、奥瑞利安·索尔、厄斐琉斯'
+    },
+    bilgewater:{
+      name:'比尔吉沃特',en:'Bilgewater',color:'#1abc9c',emblem:'⚓',
+      desc:'东部海湾的港口城市群，海盗、走私与深海恐怖的交汇点。娜伽卡波拉斯信仰的中心。',
+      tags:['港口','海盗','深海','贸易'],
+      heroes:'厄运小姐、普朗克、派克、崔斯特、格雷福斯、俄洛伊、塔姆'
+    },
+    void:{
+      name:'虚空·伊卡希亚',en:'The Void',color:'#8e44ad',emblem:'◉',
+      desc:'北方冰原深处的异界裂缝，吞噬一切的深渊。监视者与虚空军团的领地，曾毁灭恕瑞玛古城。',
+      tags:['监视者','吞噬','裂缝','异界'],
+      heroes:'卡莎、卡萨丁、马尔扎哈、科加斯、卡兹克、贝蕾亚、贝尔维斯'
+    },
+    ixtal:{
+      name:'以绪塔尔',en:'Ixtal',color:'#27ae60',emblem:'🌿',
+      desc:'大陆东南的隐世丛林，元素魔法的古老城邦。以绪塔尔议会统治，长期与世隔绝。',
+      tags:['丛林','元素魔法','隐世','议会'],
+      heroes:'奇亚娜、米利欧、妮蔻、芮尔、奈德丽'
+    },
+    bandle:{
+      name:'班德尔城',en:'Bandle City',color:'#f1c40f',emblem:'✿',
+      desc:'约德尔人的神秘家园，存在于精神领域与物质领域的交汇处，位置飘忽不定。',
+      tags:['约德尔人','精神领域','童话','魔法'],
+      heroes:'提莫、崔丝塔娜、璐璐、维迦、纳尔、悠米、黑默丁格'
+    },
+    darkin:{
+      name:'暗裔·流亡地',en:'Darkin',color:'#8b0000',emblem:'▲',
+      desc:'横跨恕瑞玛与艾欧尼亚的古老灾祸。堕落的飞升者被封印于武器中，少数（如扎亨）保留理智。',
+      tags:['堕落飞升者','封印武器','腐化','跨地区'],
+      heroes:'阿特罗克斯、拉亚斯特/凯隐、维鲁斯、扎亨(2025)'
+    }
+  };
+
+  const infoPanel = document.getElementById('infoPanel');
+  const infoHeader = document.getElementById('infoHeader');
+  const infoBody = document.getElementById('infoBody');
+  const closeBtn = document.getElementById('closeBtn');
+
+  function showInfo(key){
+    const d = regionData[key];
+    if(!d) return;
+    infoHeader.innerHTML = `
+      <div class="info-emblem" style="background:${d.color}">${d.emblem}</div>
+      <div>
+        <div class="info-title">${d.name}</div>
+        <div class="info-subtitle">${d.en}</div>
+      </div>`;
+    infoBody.innerHTML = `
+      <p>${d.desc}</p>
+      <div class="info-meta">${d.tags.map(t=>`<span class="info-tag">${t}</span>`).join('')}</div>
+      <p style="margin-top:10px"><strong>代表英雄：</strong>${d.heroes}</p>
+      <a href="regions/${d.name}.html" style="display:inline-block;margin-top:12px;padding:8px 18px;background:rgba(200,170,110,0.2);border:1px solid #c8aa6e;border-radius:8px;color:#f0e6d2;font-size:0.85em;text-decoration:none">查看地区详情页 →</a>`;
+    infoPanel.classList.add('active');
+  }
+
+  document.querySelectorAll('.region-marker').forEach(el=>{
+    el.addEventListener('click',()=>showInfo(el.dataset.region));
+  });
+
+  closeBtn.addEventListener('click',()=>infoPanel.classList.remove('active'));
+
+  // 图例
+  const legend = document.getElementById('legend');
+  Object.keys(regionData).forEach(key=>{
+    const d = regionData[key];
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<span class="legend-dot" style="background:${d.color};color:${d.color}"></span>${d.name}`;
+    item.addEventListener('click',()=>showInfo(key));
+    legend.appendChild(item);
+  });
+</script>
+
+</body>
+</html>

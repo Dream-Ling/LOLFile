@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>恶意中伤 | 主宰符文详解</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  ul.detail{list-style:none;padding:0}
+  ul.detail li{padding:6px 0 6px 20px;position:relative;line-height:1.7;font-size:0.9em;color:var(--dim)}
+  ul.detail li::before{content:'◆';position:absolute;left:2px;color:var(--gold);font-size:0.7em;top:10px}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><div class="nav-arrows"><a href="丛刃.html">← 丛刃</a><a href="血之滋味.html">血之滋味 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#c0392b">🎯</div>
+    <div>
+      <h1>恶意中伤</h1>
+      <p class="sub">Cheap Shot</p>
+      <div class="badges"><span class="badge" style="border-color:#c0392b;color:#c0392b">🗡 主宰系</span><span class="badge">第1排 · 三选一</span><span class="badge">英雄联盟符文系统</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>符文说明</h2>
+    <div class="desc-line">对行动受损（减速、定身、沉默等）的敌方英雄造成额外真实伤害。</div>
+  </div>
+  <div class="section">
+    <h2>所属系别</h2>
+    <div class="desc-line"><b>🗡 主宰（Domination）</b>：爆发伤害与猎杀。刺客与爆发型英雄的主系，提供穿甲、吸血、视野与终极技能强化。</div>
+  </div>
+  <div class="section">
+    <h2>机制细节</h2>
+    <ul class='detail'><li>对被控制目标造成真实伤害</li><li>同一目标有内置冷却</li><li>与减速、定身效果天然联动</li></ul>
+  </div>
+  <div class="section">
+    <h2>代表英雄</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/098_锤石.html" title="魂锁典狱长"><img src="../assets/champion/Thresh.png" onerror="this.outerHTML='<div class=\'fallback\'>锤</div>'"><span class="t-name">锤石</span></a><a class="tile" href="../champions/077_蕾欧娜.html" title="曙光女神"><img src="../assets/champion/Leona.png" onerror="this.outerHTML='<div class=\'fallback\'>蕾</div>'"><span class="t-name">蕾欧娜</span></a><a class="tile" href="../champions/109_布隆.html" title="心之钢"><img src="../assets/champion/Braum.png" onerror="this.outerHTML='<div class=\'fallback\'>布</div>'"><span class="t-name">布隆</span></a></div>
+  </div>
+  <div class="section">
+    <h2>相关属性机制</h2>
+    <div class="grid-tiles"><a class="tile" href="../stats/真实伤害.html"><div class="fallback">📜</div><span class="t-name">真实伤害</span></a></div>
+  </div>
+
+</div>
+<footer>英雄联盟资料库 · 符文系统详解 · 数值随版本调整，以游戏内为准</footer>
+</body></html>

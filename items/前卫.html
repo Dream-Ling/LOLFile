@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>前卫 | 英雄联盟装备详解</title>
+<style>
+  :root { --gold:#c8aa6e; --gold-light:#f0e6d2; --bg:#0a1428; --card:#091428;
+    --card-hover:#1e2328; --text:#fef7e0; --dim:#a09b8c; --accent:#0ac8b9; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:var(--text);
+    background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%); background-attachment:fixed; min-height:100vh; }
+  a { text-decoration:none; color:inherit; }
+  .top-nav { position:sticky; top:0; z-index:100; background:rgba(10,20,40,0.95);
+    backdrop-filter:blur(10px); padding:10px 20px; border-bottom:1px solid rgba(200,170,110,0.3);
+    display:flex; gap:16px; align-items:center; flex-wrap:wrap; }
+  .top-nav a { color:var(--dim); font-size:0.85em; transition:color 0.2s; }
+  .top-nav a:hover { color:var(--gold); }
+  .nav-arrows { margin-left:auto; display:flex; gap:12px; }
+  .nav-arrows a { color:var(--gold); font-size:0.85em; }
+  .wrap { max-width:1000px; margin:0 auto; padding:30px 20px; }
+  .hero { display:flex; gap:22px; align-items:flex-start; background:var(--card);
+    border:1px solid rgba(200,170,110,0.25); border-radius:14px; padding:26px; margin-bottom:24px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.35); }
+  .hero-img { width:96px; height:96px; border-radius:12px; border:2px solid var(--gold);
+    background:#1e2328; flex-shrink:0; object-fit:cover; }
+  .hero h1 { font-size:2em; background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:4px; }
+  .plaintext { color:var(--dim); font-style:italic; margin-bottom:10px; }
+  .badges { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .badge { font-size:0.72em; padding:3px 10px; border-radius:8px; border:1px solid; }
+  .b-cat { background:rgba(0,90,130,0.2); color:#5dade2; border-color:rgba(0,90,130,0.4); }
+  .b-release { background:rgba(155,89,182,0.15); color:#bb8fce; border-color:rgba(155,89,182,0.35); }
+  .b-cd { background:rgba(10,200,185,0.12); color:var(--accent); border-color:rgba(10,200,185,0.35); }
+  .b-on { background:rgba(39,174,96,0.15); color:#58d68d; border-color:rgba(39,174,96,0.4); }
+  .b-off { background:rgba(192,57,43,0.15); color:#e74c3c; border-color:rgba(192,57,43,0.45); }
+  .gold-line { color:#f1c40f; font-size:0.95em; }
+  .gold-line span { margin-right:16px; }
+  .section { background:var(--card); border:1px solid rgba(200,170,110,0.2); border-radius:12px;
+    padding:22px; margin-bottom:20px; }
+  .section h2 { font-size:1.1em; color:var(--gold); border-left:3px solid var(--gold);
+    padding-left:10px; margin-bottom:14px; letter-spacing:1px; }
+  .stats-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+  .stat-cell { background:rgba(10,200,185,0.08); border:1px solid rgba(10,200,185,0.2);
+    border-radius:8px; padding:8px 12px; font-size:0.88em; color:var(--accent); }
+  .fx { line-height:1.9; font-size:0.92em; color:var(--text); }
+  .fx p { margin-bottom:10px; }
+  .fx-name { display:inline-block; color:var(--gold); font-weight:bold; margin-right:6px; }
+  .fx-active { color:#5dade2; }
+  .fx-att { color:var(--accent); font-size:1.05em; }
+  .fx-kw { color:#5dade2; }
+  .fx-rarity { color:#bb8fce; font-weight:bold; }
+  .fx-status { color:#e74c3c; }
+  .fx-ornn { background:rgba(200,170,110,0.1); border:1px dashed rgba(200,170,110,0.4);
+    border-radius:8px; padding:10px 14px; margin-top:10px; color:var(--gold-light); }
+  .fx hr { border:none; border-top:1px dashed rgba(200,170,110,0.3); margin:12px 0; }
+  .build-flow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  .build-node { display:flex; flex-direction:column; align-items:center; gap:4px; width:84px;
+    text-align:center; transition:transform 0.25s; }
+  a.build-node:hover { transform:translateY(-4px); }
+  .build-node img { width:48px; height:48px; border-radius:8px; border:2px solid rgba(200,170,110,0.35);
+    background:#1e2328; object-fit:cover; }
+  .build-node.current img { border-color:var(--gold); box-shadow:0 0 12px rgba(200,170,110,0.5); }
+  .bn-name { font-size:0.72em; color:var(--gold-light); line-height:1.3; }
+  .bn-gold { font-size:0.68em; color:#f1c40f; }
+  .arrow { color:var(--gold); font-size:1.3em; padding:0 2px; }
+  .build-note { color:var(--dim); font-size:0.8em; font-style:italic; margin-top:8px; }
+  .role-tag { display:inline-block; font-size:0.72em; padding:3px 12px; border-radius:10px; margin-right:6px; font-weight:bold; }
+  .r-战士 { background:rgba(192,57,43,0.2); color:#ec7063; }
+  .r-法师 { background:rgba(155,89,182,0.2); color:#bb8fce; }
+  .r-刺客 { background:rgba(230,126,34,0.2); color:#f39c12; }
+  .r-射手 { background:rgba(52,152,219,0.2); color:#5dade2; }
+  .r-坦克 { background:rgba(39,174,96,0.2); color:#58d68d; }
+  .r-辅助 { background:rgba(241,196,15,0.2); color:#f7dc6f; }
+  .comp-text { line-height:1.8; color:var(--text); font-size:0.92em; margin:10px 0; }
+  .champ-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .champ-link { display:inline-block; background:rgba(52,152,219,0.12); border:1px solid rgba(52,152,219,0.35);
+    color:#5dade2; border-radius:16px; padding:4px 14px; font-size:0.82em; transition:all 0.25s; }
+  .champ-link:hover { background:rgba(52,152,219,0.28); transform:translateY(-2px); }
+  .champ-plain { display:inline-block; border:1px solid rgba(160,155,140,0.3); color:var(--dim);
+    border-radius:16px; padding:4px 14px; font-size:0.82em; }
+  .no-data { color:var(--dim); font-style:italic; font-size:0.85em; opacity:0.7; }
+  footer { text-align:center; padding:24px; color:var(--dim); font-size:0.78em; border-top:1px solid rgba(200,170,110,0.2); }
+  @media(max-width:600px) { .hero { flex-direction:column; } }
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="../index.html">🏠 首页</a>
+  <a href="../lol_items.html">⚔ 装备总览</a>
+  <a href="../lol_item_stats_guide.html">📜 属性详解</a>
+  <div class="nav-arrows"><a href="典狱官之眼.html">← 典狱官之眼</a><a href="加固城防_1505.html">加固城防 →</a></div>
+</nav>
+<div class="wrap">
+  <div class="hero">
+    <img class="hero-img" src="../assets/item/1504.png" alt="前卫" onerror="this.style.visibility='hidden'">
+    <div>
+      <h1>前卫</h1>
+      
+      <div class="badges">
+        <span class="badge b-cat">基础装备</span>
+        <span class="badge b-release">📅 —</span>
+        <span class="badge b-cd">⏱ 冷却: —</span>
+        <span class="badge b-off">🔴 国服已停用 · 召唤师峡谷不可用</span>
+      </div>
+      <div class="gold-line"><span>💰 购买: 0</span><span>基础: 0</span><span>出售: 0</span></div>
+      <div class="badges" style="margin-top:8px"><span class="badge" style="background:rgba(160,155,140,0.15);color:#d3cbb9;border-color:rgba(160,155,140,0.3)">护甲</span><span class="badge" style="background:rgba(160,155,140,0.15);color:#d3cbb9;border-color:rgba(160,155,140,0.3)">ManaRegen</span><span class="badge" style="background:rgba(160,155,140,0.15);color:#d3cbb9;border-color:rgba(160,155,140,0.3)">OnHit</span></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>属性加成</h2>
+    <div class="no-data">无属性加成</div>
+  </div>
+
+  <div class="section">
+    <h2>效果详情</h2>
+    <div class="fx"><p><span class="no-data">该装备暂无详细效果描述（消耗品/特殊道具）</span></p></div>
+  </div>
+
+  <div class="section">
+    <h2>合成路线</h2>
+    <div class="build-flow"><div style="display:flex;gap:8px"><a class="build-node current" href="前卫.html"><img src="../assets/item/1504.png"><span class="bn-name">前卫</span><span class="bn-gold">💰0</span></a></div></div><div class="build-note">基础装备：直接购买，无需合成</div><div class="build-note">终极装备：无法继续合成升级</div>
+  </div>
+
+  <div class="section"><h2>适配分析</h2><div class="no-data">暂无适配分析（该装备为组件/特殊道具，或数据未收录）</div></div>
+
+</div>
+<footer>装备数据来源：Riot Games Data Dragon v16.17.1（中文简体）· 适配分析基于版本主流出装，实际出装请根据对局灵活调整</footer>
+</body>
+</html>

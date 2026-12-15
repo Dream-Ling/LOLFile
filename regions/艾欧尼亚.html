@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>艾欧尼亚 | 英雄联盟地区阵营</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  .formula{margin-top:12px;padding:12px 16px;background:rgba(0,90,130,0.15);border:1px solid rgba(0,90,130,0.25);border-radius:8px;font-size:0.88em;color:#5dade2;font-family:Consolas,monospace;line-height:1.8}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .tile .t-sub{font-size:0.68em;color:#5dade2}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+  .no-data{color:var(--dim);font-style:italic;font-size:0.85em;opacity:0.7}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><a href="../lol_runeterra_map.html">🗺 符文之地地图</a><div class="nav-arrows"><a href="诺克萨斯.html">← 诺克萨斯</a><a href="皮尔特沃夫.html">皮尔特沃夫 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#e8a87c">✦</div>
+    <div>
+      <h1>艾欧尼亚</h1>
+      <p class="sub">Ionia</p>
+      <div class="badges"><span class="badge">初生之土</span><span class="badge">精神领域</span><span class="badge">均衡</span><span class="badge">武僧</span><span class="badge">20 位英雄</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>地区简介</h2>
+    <div class="desc-line">位于东部海外的群岛之地，被称为"初生之土"。精神与物质领域交汇，均衡教派、影流、武僧的家园。</div>
+  </div>
+  <div class="section">
+    <h2>地区英雄（20）</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/105_亚索.html" title="疾风剑豪"><img src="../assets/champion/Yasuo.png" onerror="this.outerHTML='<div class=\'fallback\'>亚</div>'"><span class="t-name">亚索</span><span class="t-meta">疾风剑豪</span></a><a class="tile" href="../champions/043_凯南.html" title="狂暴之心"><img src="../assets/champion/Kennen.png" onerror="this.outerHTML='<div class=\'fallback\'>凯</div>'"><span class="t-name">凯南</span><span class="t-meta">狂暴之心</span></a><a class="tile" href="../champions/083_劫.html" title="影流之主"><img src="../assets/champion/Zed.png" onerror="this.outerHTML='<div class=\'fallback\'>劫</div>'"><span class="t-name">劫</span><span class="t-meta">影流之主</span></a><a class="tile" href="../champions/062_卡尔玛.html" title="天启者"><img src="../assets/champion/Karma.png" onerror="this.outerHTML='<div class=\'fallback\'>卡</div>'"><span class="t-name">卡尔玛</span><span class="t-meta">天启者</span></a><a class="tile" href="../champions/066_孙悟空.html" title="齐天大圣"><img src="../assets/champion/MonkeyKing.png" onerror="this.outerHTML='<div class=\'fallback\'>孙</div>'"><span class="t-name">孙悟空</span><span class="t-meta">齐天大圣</span></a><a class="tile" href="../champions/051_慎.html" title="暮光之眼"><img src="../assets/champion/Shen.png" onerror="this.outerHTML='<div class=\'fallback\'>慎</div>'"><span class="t-name">慎</span><span class="t-meta">暮光之眼</span></a><a class="tile" href="../champions/017_易大师.html" title="无极剑圣"><img src="../assets/champion/MasterYi.png" onerror="this.outerHTML='<div class=\'fallback\'>易</div>'"><span class="t-name">易大师</span><span class="t-meta">无极剑圣</span></a><a class="tile" href="../champions/069_李青.html" title="盲僧"><img src="../assets/champion/LeeSin.png" onerror="this.outerHTML='<div class=\'fallback\'>李</div>'"><span class="t-name">李青</span><span class="t-meta">盲僧</span></a><a class="tile" href="../champions/138_永恩.html" title="不羁之悦"><img src="../assets/champion/Yone.png" onerror="this.outerHTML='<div class=\'fallback\'>永</div>'"><span class="t-name">永恩</span><span class="t-meta">不羁之悦</span></a><a class="tile" href="../champions/123_洛.html" title="幻翎"><img src="../assets/champion/Rakan.png" onerror="this.outerHTML='<div class=\'fallback\'>洛</div>'"><span class="t-name">洛</span><span class="t-meta">幻翎</span></a><a class="tile" href="../champions/117_烬.html" title="戏命师"><img src="../assets/champion/Jhin.png" onerror="this.outerHTML='<div class=\'fallback\'>烬</div>'"><span class="t-name">烬</span><span class="t-meta">戏命师</span></a><a class="tile" href="../champions/136_瑟提.html" title="腕豪"><img src="../assets/champion/Sett.png" onerror="this.outerHTML='<div class=\'fallback\'>瑟</div>'"><span class="t-name">瑟提</span><span class="t-meta">腕豪</span></a><a class="tile" href="../champions/090_维鲁斯.html" title="惩戒之箭"><img src="../assets/champion/Varus.png" onerror="this.outerHTML='<div class=\'fallback\'>维</div>'"><span class="t-name">维鲁斯</span><span class="t-meta">惩戒之箭</span></a><a class="tile" href="../champions/055_艾瑞莉娅.html" title="刀锋舞者"><img src="../assets/champion/Irelia.png" onerror="this.outerHTML='<div class=\'fallback\'>艾</div>'"><span class="t-name">艾瑞莉娅</span><span class="t-meta">刀锋舞者</span></a><a class="tile" href="../champions/156_芸阿娜.html" title="不破之誓"><img src="../assets/champion/Yunara.png" onerror="this.outerHTML='<div class=\'fallback\'>芸</div>'"><span class="t-name">芸阿娜</span><span class="t-meta">不破之誓</span></a><a class="tile" href="../champions/137_莉莉娅.html" title="含羞蓓蕾"><img src="../assets/champion/Lillia.png" onerror="this.outerHTML='<div class=\'fallback\'>莉</div>'"><span class="t-name">莉莉娅</span><span class="t-meta">含羞蓓蕾</span></a><a class="tile" href="../champions/095_辛德拉.html" title="暗黑元首"><img src="../assets/champion/Syndra.png" onerror="this.outerHTML='<div class=\'fallback\'>辛</div>'"><span class="t-name">辛德拉</span><span class="t-meta">暗黑元首</span></a><a class="tile" href="../champions/057_阿卡丽.html" title="离群之刺"><img src="../assets/champion/Akali.png" onerror="this.outerHTML='<div class=\'fallback\'>阿</div>'"><span class="t-name">阿卡丽</span><span class="t-meta">离群之刺</span></a><a class="tile" href="../champions/080_阿狸.html" title="九尾妖狐"><img src="../assets/champion/Ahri.png" onerror="this.outerHTML='<div class=\'fallback\'>阿</div>'"><span class="t-name">阿狸</span><span class="t-meta">九尾妖狐</span></a><a class="tile" href="../champions/124_霞.html" title="逆羽"><img src="../assets/champion/Xayah.png" onerror="this.outerHTML='<div class=\'fallback\'>霞</div>'"><span class="t-name">霞</span><span class="t-meta">逆羽</span></a></div>
+  </div>
+</div>
+<footer>英雄联盟资料库 · 地区阵营图鉴 · 点击英雄头像查看英雄详情</footer>
+</body></html>

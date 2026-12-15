@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>皮尔特沃夫 | 英雄联盟地区阵营</title>
+<style>
+  :root{--gold:#c8aa6e;--gold-light:#f0e6d2;--bg:#0a1428;--card:#091428;--card-hover:#13202f;--text:#fef7e0;--dim:#a09b8c;--accent:#0ac8b9}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Microsoft YaHei",sans-serif;color:var(--text);background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%);background-attachment:fixed;min-height:100vh}
+  a{text-decoration:none;color:inherit}
+  .top-nav{position:sticky;top:0;z-index:100;background:rgba(10,20,40,0.95);backdrop-filter:blur(10px);padding:10px 20px;border-bottom:1px solid rgba(200,170,110,0.3);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+  .top-nav a{color:var(--dim);font-size:0.85em;transition:color .2s}
+  .top-nav a:hover{color:var(--gold)}
+  .nav-arrows{margin-left:auto;display:flex;gap:12px}
+  .nav-arrows a{color:var(--gold);font-size:0.85em}
+  .wrap{max-width:1000px;margin:0 auto;padding:30px 20px}
+  .hero{display:flex;gap:22px;align-items:flex-start;background:var(--card);border:1px solid rgba(200,170,110,0.25);border-radius:14px;padding:26px;margin-bottom:24px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .hero-emblem{width:90px;height:90px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:2.6em;flex-shrink:0;color:#fff}
+  .hero h1{font-size:1.9em;background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
+  .hero .sub{color:var(--dim);font-size:0.92em;margin-bottom:10px}
+  .badges{display:flex;gap:8px;flex-wrap:wrap}
+  .badge{font-size:0.72em;padding:3px 10px;border-radius:8px;border:1px solid rgba(200,170,110,0.35);background:rgba(200,170,110,0.12);color:var(--gold-light)}
+  .section{background:var(--card);border:1px solid rgba(200,170,110,0.2);border-radius:12px;padding:22px;margin-bottom:20px}
+  .section h2{font-size:1.1em;color:var(--gold);border-left:3px solid var(--gold);padding-left:10px;margin-bottom:14px;letter-spacing:1px}
+  .desc-line{line-height:1.9;font-size:0.95em}
+  .desc-line b{color:var(--gold-light)}
+  .formula{margin-top:12px;padding:12px 16px;background:rgba(0,90,130,0.15);border:1px solid rgba(0,90,130,0.25);border-radius:8px;font-size:0.88em;color:#5dade2;font-family:Consolas,monospace;line-height:1.8}
+  .grid-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+  .grid-tiles.champs{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+  .tile{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--card);border:1px solid rgba(200,170,110,0.15);border-radius:10px;padding:14px 8px;transition:all .25s;text-align:center}
+  a.tile:hover{background:var(--card-hover);border-color:var(--gold);transform:translateY(-3px)}
+  .tile img{width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);object-fit:cover;transition:border-color .25s}
+  a.tile:hover img{border-color:var(--gold)}
+  .tile .t-name{font-size:0.84em;color:var(--gold-light)}
+  .tile .t-meta{font-size:0.66em;color:var(--dim)}
+  .tile .t-sub{font-size:0.68em;color:#5dade2}
+  .fallback{display:flex;width:52px;height:52px;border-radius:50%;border:2px solid rgba(200,170,110,0.3);background:#1e2328;color:var(--gold);align-items:center;justify-content:center;font-size:1.2em}
+  footer{text-align:center;padding:24px;color:var(--dim);font-size:0.78em;border-top:1px solid rgba(200,170,110,0.2)}
+  .no-data{color:var(--dim);font-style:italic;font-size:0.85em;opacity:0.7}
+</style></head>
+<body>
+<nav class="top-nav"><a href="../index.html">🏠 首页</a><a href="../lol_runeterra_map.html">🗺 符文之地地图</a><div class="nav-arrows"><a href="艾欧尼亚.html">← 艾欧尼亚</a><a href="祖安.html">祖安 →</a></div></nav>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-emblem" style="background:#00b4d8">⚙</div>
+    <div>
+      <h1>皮尔特沃夫</h1>
+      <p class="sub">Piltover</p>
+      <div class="badges"><span class="badge">海克斯科技</span><span class="badge">进步之城</span><span class="badge">议会</span><span class="badge">双城之战</span><span class="badge">11 位英雄</span></div>
+    </div>
+  </div>
+  <div class="section">
+    <h2>地区简介</h2>
+    <div class="desc-line">横跨大陆中部海峡的进步之城，科技与海克斯的发源地。与祖安上下相依又对立（双城之战）。</div>
+  </div>
+  <div class="section">
+    <h2>地区英雄（11）</h2>
+    <div class="grid-tiles champs"><a class="tile" href="../champions/041_伊泽瑞尔.html" title="探险家"><img src="../assets/champion/Ezreal.png" onerror="this.outerHTML='<div class=\'fallback\'>伊</div>'"><span class="t-name">伊泽瑞尔</span><span class="t-meta">探险家</span></a><a class="tile" href="../champions/061_凯特琳.html" title="皮城女警"><img src="../assets/champion/Caitlyn.png" onerror="this.outerHTML='<div class=\'fallback\'>凯</div>'"><span class="t-name">凯特琳</span><span class="t-meta">皮城女警</span></a><a class="tile" href="../champions/122_卡蜜尔.html" title="青钢影"><img src="../assets/champion/Camille.png" onerror="this.outerHTML='<div class=\'fallback\'>卡</div>'"><span class="t-name">卡蜜尔</span><span class="t-meta">青钢影</span></a><a class="tile" href="../champions/065_奥莉安娜.html" title="发条魔灵"><img src="../assets/champion/Orianna.png" onerror="this.outerHTML='<div class=\'fallback\'>奥</div>'"><span class="t-name">奥莉安娜</span><span class="t-meta">发条魔灵</span></a><a class="tile" href="../champions/087_杰斯.html" title="未来守护者"><img src="../assets/champion/Jayce.png" onerror="this.outerHTML='<div class=\'fallback\'>杰</div>'"><span class="t-name">杰斯</span><span class="t-meta">未来守护者</span></a><a class="tile" href="../champions/155_梅尔.html" title="另一位"><img src="../assets/champion/Mel.png" onerror="this.outerHTML='<div class=\'fallback\'>梅</div>'"><span class="t-name">梅尔</span><span class="t-meta">另一位</span></a><a class="tile" href="../champions/074_维克托.html" title="机械先驱"><img src="../assets/champion/Viktor.png" onerror="this.outerHTML='<div class=\'fallback\'>维</div>'"><span class="t-name">维克托</span><span class="t-meta">机械先驱</span></a><a class="tile" href="../champions/140_萨勒芬妮.html" title="星籁歌姬"><img src="../assets/champion/Seraphine.png" onerror="this.outerHTML='<div class=\'fallback\'>萨</div>'"><span class="t-name">萨勒芬妮</span><span class="t-meta">星籁歌姬</span></a><a class="tile" href="../champions/140_萨勒芬妮.html" title="星籁歌姬"><img src="../assets/champion/Seraphine.png" onerror="this.outerHTML='<div class=\'fallback\'>萨</div>'"><span class="t-name">萨勒芬妮</span><span class="t-meta">星籁歌姬</span></a><a class="tile" href="../champions/092_蔚.html" title="皮城执法官"><img src="../assets/champion/Vi.png" onerror="this.outerHTML='<div class=\'fallback\'>蔚</div>'"><span class="t-name">蔚</span><span class="t-meta">皮城执法官</span></a><a class="tile" href="../champions/039_黑默丁格.html" title="大发明家"><img src="../assets/champion/Heimerdinger.png" onerror="this.outerHTML='<div class=\'fallback\'>黑</div>'"><span class="t-name">黑默丁格</span><span class="t-meta">大发明家</span></a></div>
+  </div>
+</div>
+<footer>英雄联盟资料库 · 地区阵营图鉴 · 点击英雄头像查看英雄详情</footer>
+</body></html>

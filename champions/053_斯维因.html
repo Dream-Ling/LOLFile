@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>斯维因 · 诺克萨斯统帅 | 英雄联盟英雄故事</title>
+<style>
+  :root {
+    --gold:#c8aa6e;
+    --gold-light:#f0e6d2;
+    --bg:#0a1428;
+    --bg-card:#091428;
+    --text:#fef7e0;
+    --text-dim:#a09b8c;
+    --accent:#0ac8b9;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%); background-attachment:fixed; color:var(--text); min-height:100vh; }
+  .hero { position:relative; height:45vh; min-height:320px; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; }
+  .hero-img { position:absolute; top:0; left:0; right:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0.45; z-index:0; }
+  .hero-overlay { position:absolute; bottom:0; left:0; right:0; height:100%; background:linear-gradient(180deg,transparent 30%,rgba(10,20,40,0.9) 80%,#0a1428 100%); z-index:1; }
+  .hero-info { position:relative; z-index:2; text-align:center; padding:20px; max-width:700px; }
+  .hero-name { font-size:3em; background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:3px; text-shadow:0 0 30px rgba(200,170,110,0.3); margin-bottom:5px; }
+  .hero-title { color:var(--text-dim); font-style:italic; font-size:1.2em; margin-bottom:12px; }
+  .hero-tags { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .tag { font-size:0.75em; padding:3px 12px; border-radius:12px; background:rgba(200,170,110,0.15); color:var(--gold-light); border:1px solid rgba(200,170,110,0.3); }
+  .content { max-width:820px; margin:0 auto; padding:30px 20px 60px; }
+  .section { margin-bottom:40px; scroll-margin-top:20px; }
+  .section h2 { color:var(--gold); font-size:1.3em; margin-bottom:18px; padding-bottom:8px; border-bottom:1px solid rgba(200,170,110,0.2); display:flex; align-items:center; gap:8px; }
+  .section h2::before { content:''; display:inline-block; width:4px; height:18px; background:var(--accent); border-radius:2px; }
+  .story { font-size:1em; line-height:1.9; color:var(--text); text-align:justify; text-indent:2em; }
+
+  /* 技能区 */
+  .skills-grid { display:grid; grid-template-columns:1fr; gap:15px; }
+  .skill-card { display:flex; gap:15px; padding:15px; background:var(--bg-card); border:1px solid rgba(200,170,110,0.15); border-radius:8px; transition:all 0.3s; align-items:flex-start; }
+  .skill-card:hover { border-color:var(--gold); background:#1e2328; transform:translateX(5px); }
+  .skill-img { width:56px; height:56px; border-radius:8px; flex-shrink:0; border:2px solid rgba(200,170,110,0.3); object-fit:cover; }
+  .skill-img-placeholder { width:56px; height:56px; border-radius:8px; flex-shrink:0; border:2px solid rgba(200,170,110,0.3); background:linear-gradient(135deg,#1e2328,#091428); display:flex; align-items:center; justify-content:center; font-size:1.2em; color:var(--gold); }
+  .skill-info { flex:1; min-width:0; }
+  .skill-header { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .skill-key { font-size:0.7em; padding:2px 8px; border-radius:6px; background:rgba(10,200,185,0.2); color:var(--accent); font-weight:bold; min-width:30px; text-align:center; }
+  .skill-name { font-size:1.05em; color:var(--gold-light); font-weight:600; }
+  .skill-desc { font-size:0.82em; color:var(--text-dim); line-height:1.7; }
+  .skill-desc { color:var(--text-dim); }
+
+  /* 出装区 */
+  .build-tabs { display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
+  .build-tab { padding:8px 16px; font-size:0.85em; border:1px solid rgba(200,170,110,0.2); background:var(--bg-card); color:var(--text-dim); border-radius:20px; cursor:pointer; transition:all 0.3s; }
+  .build-tab.active { background:rgba(200,170,110,0.2); color:var(--gold-light); border-color:var(--gold); }
+  .build-content { display:none; }
+  .build-content.active { display:block; animation:fadeIn 0.3s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .build-items { display:flex; flex-wrap:wrap; gap:10px; }
+  .item-card { display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--bg-card); border:1px solid rgba(200,170,110,0.15); border-radius:8px; transition:all 0.2s; }
+  .item-card:hover { border-color:var(--gold); background:#1e2328; }
+  .item-num { width:22px; height:22px; border-radius:50%; background:rgba(10,200,185,0.2); color:var(--accent); font-size:0.75em; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .item-ico { width:34px; height:34px; border-radius:6px; border:1px solid rgba(200,170,110,0.25); background:#1e2328; object-fit:cover; flex-shrink:0; }
+  .item-ico-fb { width:34px; height:34px; border-radius:6px; border:1px solid rgba(200,170,110,0.25); background:#1e2328; color:#c8aa6e; display:flex; align-items:center; justify-content:center; font-size:1em; flex-shrink:0; }
+  .item-name { font-size:0.88em; color:var(--text); }
+  .item-jump { display:flex; align-items:center; gap:8px; text-decoration:none; }
+  .item-jump:hover .item-name { color:var(--gold); }
+  .item-jump:hover .item-ico { border-color:var(--gold); box-shadow:0 0 8px rgba(200,170,110,0.4); }
+
+  .build-label { font-size:0.85em; color:var(--gold); margin:15px 0 10px; font-weight:600; }
+
+  /* 关系区 */
+  .rel-avatar { width:42px; height:42px; border-radius:50%; border:2px solid rgba(200,170,110,0.3); object-fit:cover; flex-shrink:0; transition:all 0.3s; background:#1e2328; }
+  .rel-avatar:hover { border-color:var(--gold); box-shadow:0 0 10px rgba(200,170,110,0.4); transform:scale(1.08); }
+  .rel-link { color:#5dade2; text-decoration:none; font-weight:600; border-bottom:1px dashed rgba(93,173,226,0.5); transition:all 0.2s; }
+  .rel-link:hover { color:#85c1e9; border-bottom-style:solid; }
+  .rels-list { list-style:none; }
+  .rel-item { padding:12px 15px; margin-bottom:10px; background:var(--bg-card); border:1px solid rgba(200,170,110,0.15); border-radius:8px; display:flex; gap:12px; align-items:flex-start; transition:all 0.3s; }
+  .rel-item:hover { border-color:var(--gold); background:#1e2328; transform:translateX(5px); }
+  .rel-type { flex-shrink:0; font-size:0.7em; padding:3px 8px; border-radius:8px; font-weight:bold; min-width:50px; text-align:center; margin-top:2px; }
+  .rel-love { background:rgba(232,67,147,0.2); color:#ff6b9d; }
+  .rel-rival { background:rgba(230,126,34,0.2); color:#f39c12; }
+  .rel-family { background:rgba(52,152,219,0.2); color:#5dade2; }
+  .rel-master { background:rgba(155,89,182,0.2); color:#bb8fce; }
+  .rel-ally { background:rgba(39,174,96,0.2); color:#58d68d; }
+  .rel-enemy { background:rgba(192,57,43,0.2); color:#ec7063; }
+  .rel-other { background:rgba(160,155,140,0.2); color:#d3cbb9; }
+  .rel-desc { color:var(--text-dim); flex:1; line-height:1.7; }
+  .rel-desc strong { color:var(--gold-light); }
+  .back-nav { text-align:center; padding:20px; border-top:1px solid rgba(200,170,110,0.2); }
+  .back-nav a { color:var(--gold); text-decoration:none; font-size:0.9em; transition:color 0.2s; }
+  .back-nav a:hover { color:var(--gold-light); }
+  .img-fallback { position:absolute; top:0;left:0;right:0;bottom:0; background:linear-gradient(135deg,#0a1428,#1a2332); z-index:0; }
+  @media(max-width:768px) { .hero-name{font-size:2em} .skill-card{flex-direction:column} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="img-fallback"></div>
+  <img class="hero-img" src="../assets/splash/Swain_0.jpg" alt="斯维因原画" onerror="this.style.display='none'">
+  <div class="hero-overlay"></div>
+  <div class="hero-info">
+    <div class="hero-name">斯维因</div>
+    <div class="hero-title">诺克萨斯统帅</div>
+    <div class="hero-tags">
+      <span class="tag">诺克萨斯</span>
+      <span class="tag">法师</span>
+      <span class="tag">Swain</span>
+      <span class="tag">上线 2010</span>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section" id="story">
+    <h2>背景故事</h2>
+    <p class="story">斯维因本是诺克萨斯的将军，在艾欧尼亚战争中失去左臂。他凭借智谋推翻了腐败的前朝皇帝波罗斯，成为诺克萨斯最高统帅。斯维因持有恶魔拉赫尔之力，能看见未来的无数可能性。他与乐芙兰领导的黑玫瑰组织明争暗斗，两人是诺克萨斯内部最大的权力角力者。</p>
+  </div>
+
+  <div class="section" id="skills">
+    <h2>技能信息</h2>
+    <div class="skills-grid">
+            <div class="skill-card">
+        <img class="skill-img" src="../assets/passive/Swain_P.png" alt="狂食鸦群" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'>被动</div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key">被动</span>
+            <span class="skill-name">狂食鸦群</span>
+          </div>
+          <div class="skill-desc">斯维因的鸦群会收集魂屑来治疗斯维因并永久提升他的最大生命值。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/SwainQ.png" alt="解脱之触" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">解脱之触</span>
+          </div>
+          <div class="skill-desc">斯维因释放多道恶魔之力，这种力量可以穿透命中的目标。被一道以上的恶魔之力所命中的敌人，会受到基于恶魔之力数量的更多伤害。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/SwainW.png" alt="帝国视界" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">帝国视界</span>
+          </div>
+          <div class="skill-desc">斯维因睁开恶魔之眼来对敌人造成伤害和减速效果。在命中敌方英雄时会使该英雄显形，并为斯维因提供一片魂屑。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/SwainE.png" alt="永不复行" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">永不复行</span>
+          </div>
+          <div class="skill-desc">斯维因释放一道恶魔之手向前击出。手臂随后会返回至斯维因处，并禁锢它命中的敌人。斯维因之后可以选择将所有被禁锢的英雄们拉拽得更靠近他。这个技能在【恶魔升华】期间会有一个更短的冷却时间。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/SwainR.png" alt="恶魔升华" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">恶魔升华</span>
+          </div>
+          <div class="skill-desc">斯维因变身为恶魔并从附近的敌方英雄、小兵和中立野怪身上汲取生命值。斯维因能施放【恶魔耀光】来用一道魂焰新星残害并减速附近的敌人们。这个形态可以在斯维因汲取敌方英雄时无限持续。</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section" id="builds">
+    <h2>出装推荐</h2>
+    <div class="build-tabs">
+      <div class="build-tab active" onclick="switchBuild(this,'build-core')">标准核心</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-vsap')">对抗AP阵容</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-vsad')">对抗AD阵容</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-vstank')">对抗坦克阵容</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-snowball')">滚雪球出装</div>
+    </div>
+
+    <div class="build-content active" id="build-core">
+      <div class="build-label">核心装备</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/视界专注.html" title="查看卢登的暴风装备详情"><img class="item-ico" src="../assets/item/4628.png" alt="卢登的暴风" onerror="this.remove()"><span class="item-name">卢登的暴风</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/影焰.html" title="查看影焰装备详情"><img class="item-ico" src="../assets/item/4645.png" alt="影焰" onerror="this.remove()"><span class="item-name">影焰</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/灭世者的死亡之帽.html" title="查看灭世者的死亡之帽装备详情"><img class="item-ico" src="../assets/item/3089.png" alt="灭世者的死亡之帽" onerror="this.remove()"><span class="item-name">灭世者的死亡之帽</span></a></div>
+</div>
+      <div class="build-label">鞋子选择</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/法师之靴.html" title="查看法师之靴装备详情"><img class="item-ico" src="../assets/item/3020.png" alt="法师之靴" onerror="this.remove()"><span class="item-name">法师之靴</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/明朗之靴.html" title="查看明朗之靴装备详情"><img class="item-ico" src="../assets/item/3158.png" alt="明朗之靴" onerror="this.remove()"><span class="item-name">明朗之靴</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-vsap">
+      <div class="build-label">对抗AP阵容推荐</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/女妖面纱.html" title="查看女妖面纱装备详情"><img class="item-ico" src="../assets/item/3102.png" alt="女妖面纱" onerror="this.remove()"><span class="item-name">女妖面纱</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/中娅沙漏.html" title="查看中娅沙漏装备详情"><img class="item-ico" src="../assets/item/3157.png" alt="中娅沙漏" onerror="this.remove()"><span class="item-name">中娅沙漏</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/深渊面具_8020.html" title="查看深渊面具装备详情"><img class="item-ico" src="../assets/item/8020.png" alt="深渊面具" onerror="this.remove()"><span class="item-name">深渊面具</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-vsad">
+      <div class="build-label">对抗AD阵容推荐</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/中娅沙漏.html" title="查看中娅沙漏装备详情"><img class="item-ico" src="../assets/item/3157.png" alt="中娅沙漏" onerror="this.remove()"><span class="item-name">中娅沙漏</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/冰霜之心.html" title="查看冰霜之心装备详情"><img class="item-ico" src="../assets/item/3110.png" alt="冰霜之心" onerror="this.remove()"><span class="item-name">冰霜之心</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/探索者的护臂.html" title="查看探索者的护臂装备详情"><img class="item-ico" src="../assets/item/2420.png" alt="探索者的护臂" onerror="this.remove()"><span class="item-name">探索者的护臂</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-vstank">
+      <div class="build-label">对抗坦克阵容推荐</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/兰德里的折磨.html" title="查看兰德里的折磨装备详情"><img class="item-ico" src="../assets/item/6653.png" alt="兰德里的折磨" onerror="this.remove()"><span class="item-name">兰德里的折磨</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/虚空之杖.html" title="查看虚空之杖装备详情"><img class="item-ico" src="../assets/item/3135.png" alt="虚空之杖" onerror="this.remove()"><span class="item-name">虚空之杖</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/大天使之杖.html" title="查看大天使之杖装备详情"><img class="item-ico" src="../assets/item/3003.png" alt="大天使之杖" onerror="this.remove()"><span class="item-name">大天使之杖</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-snowball">
+      <div class="build-label">滚雪球/优势局出装</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/影焰.html" title="查看暗夜收割者装备详情"><img class="item-ico" src="../assets/item/4645.png" alt="暗夜收割者" onerror="this.remove()"><span class="item-name">暗夜收割者</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/影焰.html" title="查看影焰装备详情"><img class="item-ico" src="../assets/item/4645.png" alt="影焰" onerror="this.remove()"><span class="item-name">影焰</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/灭世者的死亡之帽.html" title="查看无尽法球装备详情"><img class="item-ico" src="../assets/item/3089.png" alt="无尽法球" onerror="this.remove()"><span class="item-name">无尽法球</span></a></div>
+</div>
+    </div>
+  </div>
+
+  <div class="section" id="rels">
+    <h2>人物关系</h2>
+    <ul class="rels-list">
+            <li class="rel-item">
+        <a href="040_乐芙兰.html" title="乐芙兰"><img class="rel-avatar" src="../assets/champion/Leblanc.png" alt="乐芙兰" onerror="this.remove()"></a><span class="rel-type rel-rival">宿敌</span>
+        <span class="rel-desc">与<a class="rel-link" href="040_乐芙兰.html">乐芙兰</a>暗战；推翻前皇帝波罗斯</span>
+      </li>
+      <li class="rel-item">
+        <a href="085_德莱厄斯.html" title="德莱厄斯"><img class="rel-avatar" src="../assets/champion/Darius.png" alt="德莱厄斯" onerror="this.remove()"></a><span class="rel-type rel-ally">盟友</span>
+        <span class="rel-desc">重用<a class="rel-link" href="085_德莱厄斯.html">德莱厄斯</a>、<a class="rel-link" href="006_卡特琳娜.html">卡特琳娜</a></span>
+      </li>
+      <li class="rel-item">
+        <span class="rel-type rel-other">其他</span>
+        <span class="rel-desc">持有恶魔拉赫尔之力</span>
+      </li>
+
+    </ul>
+  </div>
+
+</div>
+
+<div class="back-nav">
+  <a href="../lol_champions_relationships.html">&larr; 返回英雄关系总览</a>
+  &nbsp;|&nbsp;
+  <a href="../lol_runeterra_map.html">查看符文之地地图</a>
+</div>
+
+<script>
+function switchBuild(tab, contentId) {
+  document.querySelectorAll('.build-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.build-content').forEach(c => c.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(contentId).classList.add('active');
+}
+</script>
+
+</body>
+</html>

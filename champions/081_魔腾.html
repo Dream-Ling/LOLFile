@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔腾 · 梦魇 | 英雄联盟英雄故事</title>
+<style>
+  :root {
+    --gold:#c8aa6e;
+    --gold-light:#f0e6d2;
+    --bg:#0a1428;
+    --bg-card:#091428;
+    --text:#fef7e0;
+    --text-dim:#a09b8c;
+    --accent:#0ac8b9;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:linear-gradient(135deg,#0a1428 0%,#1a2332 50%,#0a1428 100%); background-attachment:fixed; color:var(--text); min-height:100vh; }
+  .hero { position:relative; height:45vh; min-height:320px; overflow:hidden; display:flex; align-items:flex-end; justify-content:center; }
+  .hero-img { position:absolute; top:0; left:0; right:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0.45; z-index:0; }
+  .hero-overlay { position:absolute; bottom:0; left:0; right:0; height:100%; background:linear-gradient(180deg,transparent 30%,rgba(10,20,40,0.9) 80%,#0a1428 100%); z-index:1; }
+  .hero-info { position:relative; z-index:2; text-align:center; padding:20px; max-width:700px; }
+  .hero-name { font-size:3em; background:linear-gradient(180deg,var(--gold-light) 0%,var(--gold) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; letter-spacing:3px; text-shadow:0 0 30px rgba(200,170,110,0.3); margin-bottom:5px; }
+  .hero-title { color:var(--text-dim); font-style:italic; font-size:1.2em; margin-bottom:12px; }
+  .hero-tags { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
+  .tag { font-size:0.75em; padding:3px 12px; border-radius:12px; background:rgba(200,170,110,0.15); color:var(--gold-light); border:1px solid rgba(200,170,110,0.3); }
+  .content { max-width:820px; margin:0 auto; padding:30px 20px 60px; }
+  .section { margin-bottom:40px; scroll-margin-top:20px; }
+  .section h2 { color:var(--gold); font-size:1.3em; margin-bottom:18px; padding-bottom:8px; border-bottom:1px solid rgba(200,170,110,0.2); display:flex; align-items:center; gap:8px; }
+  .section h2::before { content:''; display:inline-block; width:4px; height:18px; background:var(--accent); border-radius:2px; }
+  .story { font-size:1em; line-height:1.9; color:var(--text); text-align:justify; text-indent:2em; }
+
+  /* 技能区 */
+  .skills-grid { display:grid; grid-template-columns:1fr; gap:15px; }
+  .skill-card { display:flex; gap:15px; padding:15px; background:var(--bg-card); border:1px solid rgba(200,170,110,0.15); border-radius:8px; transition:all 0.3s; align-items:flex-start; }
+  .skill-card:hover { border-color:var(--gold); background:#1e2328; transform:translateX(5px); }
+  .skill-img { width:56px; height:56px; border-radius:8px; flex-shrink:0; border:2px solid rgba(200,170,110,0.3); object-fit:cover; }
+  .skill-img-placeholder { width:56px; height:56px; border-radius:8px; flex-shrink:0; border:2px solid rgba(200,170,110,0.3); background:linear-gradient(135deg,#1e2328,#091428); display:flex; align-items:center; justify-content:center; font-size:1.2em; color:var(--gold); }
+  .skill-info { flex:1; min-width:0; }
+  .skill-header { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .skill-key { font-size:0.7em; padding:2px 8px; border-radius:6px; background:rgba(10,200,185,0.2); color:var(--accent); font-weight:bold; min-width:30px; text-align:center; }
+  .skill-name { font-size:1.05em; color:var(--gold-light); font-weight:600; }
+  .skill-desc { font-size:0.82em; color:var(--text-dim); line-height:1.7; }
+  .skill-desc { color:var(--text-dim); }
+
+  /* 出装区 */
+  .build-tabs { display:flex; gap:6px; margin-bottom:18px; flex-wrap:wrap; }
+  .build-tab { padding:8px 16px; font-size:0.85em; border:1px solid rgba(200,170,110,0.2); background:var(--bg-card); color:var(--text-dim); border-radius:20px; cursor:pointer; transition:all 0.3s; }
+  .build-tab.active { background:rgba(200,170,110,0.2); color:var(--gold-light); border-color:var(--gold); }
+  .build-content { display:none; }
+  .build-content.active { display:block; animation:fadeIn 0.3s; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .build-items { display:flex; flex-wrap:wrap; gap:10px; }
+  .item-card { display:flex; align-items:center; gap:8px; padding:10px 14px; background:var(--bg-card); border:1px solid rgba(200,170,110,0.15); border-radius:8px; transition:all 0.2s; }
+  .item-card:hover { border-color:var(--gold); background:#1e2328; }
+  .item-num { width:22px; height:22px; border-radius:50%; background:rgba(10,200,185,0.2); color:var(--accent); font-size:0.75em; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .item-ico { width:34px; height:34px; border-radius:6px; border:1px solid rgba(200,170,110,0.25); background:#1e2328; object-fit:cover; flex-shrink:0; }
+  .item-ico-fb { width:34px; height:34px; border-radius:6px; border:1px solid rgba(200,170,110,0.25); background:#1e2328; color:#c8aa6e; display:flex; align-items:center; justify-content:center; font-size:1em; flex-shrink:0; }
+  .item-name { font-size:0.88em; color:var(--text); }
+  .item-jump { display:flex; align-items:center; gap:8px; text-decoration:none; }
+  .item-jump:hover .item-name { color:var(--gold); }
+  .item-jump:hover .item-ico { border-color:var(--gold); box-shadow:0 0 8px rgba(200,170,110,0.4); }
+
+  .build-label { font-size:0.85em; color:var(--gold); margin:15px 0 10px; font-weight:600; }
+
+  /* 关系区 */
+  .rel-avatar { width:42px; height:42px; border-radius:50%; border:2px solid rgba(200,170,110,0.3); object-fit:cover; flex-shrink:0; transition:all 0.3s; background:#1e2328; }
+  .rel-avatar:hover { border-color:var(--gold); box-shadow:0 0 10px rgba(200,170,110,0.4); transform:scale(1.08); }
+  .rel-link { color:#5dade2; text-decoration:none; font-weight:600; border-bottom:1px dashed rgba(93,173,226,0.5); transition:all 0.2s; }
+  .rel-link:hover { color:#85c1e9; border-bottom-style:solid; }
+  .rels-list { list-style:none; }
+  .rel-item { padding:12px 15px; margin-bottom:10px; background:var(--bg-card); border:1px solid rgba(200,170,110,0.15); border-radius:8px; display:flex; gap:12px; align-items:flex-start; transition:all 0.3s; }
+  .rel-item:hover { border-color:var(--gold); background:#1e2328; transform:translateX(5px); }
+  .rel-type { flex-shrink:0; font-size:0.7em; padding:3px 8px; border-radius:8px; font-weight:bold; min-width:50px; text-align:center; margin-top:2px; }
+  .rel-love { background:rgba(232,67,147,0.2); color:#ff6b9d; }
+  .rel-rival { background:rgba(230,126,34,0.2); color:#f39c12; }
+  .rel-family { background:rgba(52,152,219,0.2); color:#5dade2; }
+  .rel-master { background:rgba(155,89,182,0.2); color:#bb8fce; }
+  .rel-ally { background:rgba(39,174,96,0.2); color:#58d68d; }
+  .rel-enemy { background:rgba(192,57,43,0.2); color:#ec7063; }
+  .rel-other { background:rgba(160,155,140,0.2); color:#d3cbb9; }
+  .rel-desc { color:var(--text-dim); flex:1; line-height:1.7; }
+  .rel-desc strong { color:var(--gold-light); }
+  .back-nav { text-align:center; padding:20px; border-top:1px solid rgba(200,170,110,0.2); }
+  .back-nav a { color:var(--gold); text-decoration:none; font-size:0.9em; transition:color 0.2s; }
+  .back-nav a:hover { color:var(--gold-light); }
+  .img-fallback { position:absolute; top:0;left:0;right:0;bottom:0; background:linear-gradient(135deg,#0a1428,#1a2332); z-index:0; }
+  @media(max-width:768px) { .hero-name{font-size:2em} .skill-card{flex-direction:column} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="img-fallback"></div>
+  <img class="hero-img" src="../assets/splash/Nocturne_0.jpg" alt="魔腾原画" onerror="this.style.display='none'">
+  <div class="hero-overlay"></div>
+  <div class="hero-info">
+    <div class="hero-name">魔腾</div>
+    <div class="hero-title">梦魇</div>
+    <div class="hero-tags">
+      <span class="tag">暗影岛</span>
+      <span class="tag">刺客</span>
+      <span class="tag">Nocturne</span>
+      <span class="tag">上线 2011</span>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+  <div class="section" id="story">
+    <h2>背景故事</h2>
+    <p class="story">魔腾是精神领域中诞生的恐惧恶魔，以他人的恐惧为食。他被召唤到物质领域后四处传播噩梦与死亡。魔腾以影刃与恐惧为武器，是梦境与现实的噩梦化身。</p>
+  </div>
+
+  <div class="section" id="skills">
+    <h2>技能信息</h2>
+    <div class="skills-grid">
+            <div class="skill-card">
+        <img class="skill-img" src="../assets/passive/Nocturne_UmbraBlades.png" alt="暗影之刃" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'>被动</div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key">被动</span>
+            <span class="skill-name">暗影之刃</span>
+          </div>
+          <div class="skill-desc">每过数秒，魔腾的下次攻击就会对附近敌人造成额外物理伤害，并治疗自己。魔腾的普通攻击会减少该技能的冷却时间。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/NocturneDuskbringer.png" alt="梦魇之径" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">梦魇之径</span>
+          </div>
+          <div class="skill-desc">魔腾扔出一把暗影之刃，对敌人造成伤害并留下幽灵影径，并使受到伤害的敌方英雄也留下幽灵影径。在影径上时，魔腾无视任何碰撞体积，并且他的移动速度和攻击力也会得到提高。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/NocturneShroudofDarkness.png" alt="黑暗庇护" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">黑暗庇护</span>
+          </div>
+          <div class="skill-desc">魔腾强化他的刀刃，被动地提升他的攻击速度。主动激活此技能，将使魔腾融入黑影中，同时产生一个能够抵挡掉敌方单个技能的魔法护盾。若抵挡成功，则被动的攻速加成效果将提升至两倍。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/NocturneUnspeakableHorror.png" alt="无言恐惧" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">无言恐惧</span>
+          </div>
+          <div class="skill-desc">魔腾将梦魇植入目标的大脑之中，持续对目标造成伤害。并且如果在该技能持续时间结束后，目标仍未脱离该技能的范围，那么目标会被恐惧。</div>
+        </div>
+      </div>
+      <div class="skill-card">
+        <img class="skill-img" src="../assets/spell/NocturneParanoia.png" alt="鬼影重重" onerror="this.outerHTML='<div class=\'skill-img-placeholder\'></div>'">
+        <div class="skill-info">
+          <div class="skill-header">
+            <span class="skill-key"></span>
+            <span class="skill-name">鬼影重重</span>
+          </div>
+          <div class="skill-desc">魔腾减少所有敌方英雄的视野范围，并在此过程中移除敌方英雄的友军的视野。魔腾能够借机突进到附近的敌方英雄身边。</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section" id="builds">
+    <h2>出装推荐</h2>
+    <div class="build-tabs">
+      <div class="build-tab active" onclick="switchBuild(this,'build-core')">标准核心</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-vsap')">对抗AP阵容</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-vsad')">对抗AD阵容</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-vstank')">对抗坦克阵容</div>
+      <div class="build-tab" onclick="switchBuild(this,'build-snowball')">滚雪球出装</div>
+    </div>
+
+    <div class="build-content active" id="build-core">
+      <div class="build-label">核心装备</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/星蚀.html" title="查看星蚀装备详情"><img class="item-ico" src="../assets/item/6692.png" alt="星蚀" onerror="this.remove()"><span class="item-name">星蚀</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/收集者.html" title="查看收集者装备详情"><img class="item-ico" src="../assets/item/6676.png" alt="收集者" onerror="this.remove()"><span class="item-name">收集者</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/夜之锋刃.html" title="查看夜之锋刃装备详情"><img class="item-ico" src="../assets/item/3814.png" alt="夜之锋刃" onerror="this.remove()"><span class="item-name">夜之锋刃</span></a></div>
+</div>
+      <div class="build-label">鞋子选择</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/铁板靴.html" title="查看铁板靴装备详情"><img class="item-ico" src="../assets/item/3047.png" alt="铁板靴" onerror="this.remove()"><span class="item-name">铁板靴</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/明朗之靴.html" title="查看明朗之靴装备详情"><img class="item-ico" src="../assets/item/3158.png" alt="明朗之靴" onerror="this.remove()"><span class="item-name">明朗之靴</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-vsap">
+      <div class="build-label">对抗AP阵容推荐</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/玛莫提乌斯之噬.html" title="查看玛莫提乌斯之噬装备详情"><img class="item-ico" src="../assets/item/3156.png" alt="玛莫提乌斯之噬" onerror="this.remove()"><span class="item-name">玛莫提乌斯之噬</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/智慧末刃.html" title="查看智慧末刃装备详情"><img class="item-ico" src="../assets/item/3091.png" alt="智慧末刃" onerror="this.remove()"><span class="item-name">智慧末刃</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-vsad">
+      <div class="build-label">对抗AD阵容推荐</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/守护天使.html" title="查看守护天使装备详情"><img class="item-ico" src="../assets/item/3026.png" alt="守护天使" onerror="this.remove()"><span class="item-name">守护天使</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/死亡之舞.html" title="查看死亡之舞装备详情"><img class="item-ico" src="../assets/item/6333.png" alt="死亡之舞" onerror="this.remove()"><span class="item-name">死亡之舞</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-vstank">
+      <div class="build-label">对抗坦克阵容推荐</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/赛瑞尔达的怨恨.html" title="查看塞瑞尔达的怨恨装备详情"><img class="item-ico" src="../assets/item/6694.png" alt="塞瑞尔达的怨恨" onerror="this.remove()"><span class="item-name">塞瑞尔达的怨恨</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/黑色切割者.html" title="查看黑色切割者装备详情"><img class="item-ico" src="../assets/item/3071.png" alt="黑色切割者" onerror="this.remove()"><span class="item-name">黑色切割者</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/水银弯刀.html" title="查看凡性的提醒装备详情"><img class="item-ico" src="../assets/item/3139.png" alt="凡性的提醒" onerror="this.remove()"><span class="item-name">凡性的提醒</span></a></div>
+</div>
+    </div>
+    <div class="build-content" id="build-snowball">
+      <div class="build-label">滚雪球/优势局出装</div>
+      <div class="build-items">        <div class="item-card"><span class="item-num">1</span><a class="item-jump" href="../items/德拉克萨的暮刃_6691.html" title="查看德拉克萨的暮刃装备详情"><img class="item-ico" src="../assets/item/6691.png" alt="德拉克萨的暮刃" onerror="this.remove()"><span class="item-name">德拉克萨的暮刃</span></a></div>
+        <div class="item-card"><span class="item-num">2</span><a class="item-jump" href="../items/收集者.html" title="查看收集者装备详情"><img class="item-ico" src="../assets/item/6676.png" alt="收集者" onerror="this.remove()"><span class="item-name">收集者</span></a></div>
+        <div class="item-card"><span class="item-num">3</span><a class="item-jump" href="../items/夜之锋刃.html" title="查看夜之锋刃装备详情"><img class="item-ico" src="../assets/item/3814.png" alt="夜之锋刃" onerror="this.remove()"><span class="item-name">夜之锋刃</span></a></div>
+</div>
+    </div>
+  </div>
+
+  <div class="section" id="rels">
+    <h2>人物关系</h2>
+    <ul class="rels-list">
+            <li class="rel-item">
+        <span class="rel-type rel-other">其他</span>
+        <span class="rel-desc">梦境恶魔</span>
+      </li>
+
+    </ul>
+  </div>
+
+</div>
+
+<div class="back-nav">
+  <a href="../lol_champions_relationships.html">&larr; 返回英雄关系总览</a>
+  &nbsp;|&nbsp;
+  <a href="../lol_runeterra_map.html">查看符文之地地图</a>
+</div>
+
+<script>
+function switchBuild(tab, contentId) {
+  document.querySelectorAll('.build-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.build-content').forEach(c => c.classList.remove('active'));
+  tab.classList.add('active');
+  document.getElementById(contentId).classList.add('active');
+}
+</script>
+
+</body>
+</html>
